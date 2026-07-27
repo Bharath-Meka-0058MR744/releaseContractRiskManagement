@@ -1,0 +1,156 @@
+{
+  "folder": "UNIVERSALNAME",
+  "total_services": 4,
+  "services": [
+    {
+      "name": "pub.universalName:find",
+      "folder": "UNIVERSALNAME",
+      "description": "WmPublic. Returns the fully qualified service name for an explicit universal name.",
+      "inputs": [
+        {
+          "name": "namespaceName",
+          "type": "String",
+          "description": "String Namespace portion of the universal name.",
+          "optional": false
+        },
+        {
+          "name": "localName",
+          "type": "String",
+          "description": "String Local portion of the universal name.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "svcName",
+          "type": "String",
+          "description": "String Conditional. Fully qualified name of the service associated with the universal name in namespaceName and localName . If the specified universal name is not in the registry, svcName will be null.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-universalname-folder#Apub_universName_find__title__1"
+    },
+    {
+      "name": "pub.universalName:findDocumentType",
+      "folder": "UNIVERSALNAME",
+      "description": "WmPublic. Returns the fully qualified document type name for a provided explicit universal name.",
+      "inputs": [
+        {
+          "name": "namespaceName",
+          "type": "String",
+          "description": "String Namespace portion of the universal name.",
+          "optional": false
+        },
+        {
+          "name": "localName",
+          "type": "String",
+          "description": "String Local name portion of the universal name.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "svcName",
+          "type": "String",
+          "description": "String Conditional. Fully qualified name of the document type associated with the universal name in namespaceName and localName . If the specified universal name is not in the registry, svcName will be null.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-universalname-folder#A46768__title__1"
+    },
+    {
+      "name": "pub.universalName:list",
+      "folder": "UNIVERSALNAME",
+      "description": "WmPublic. Returns a list of services in the current universal-name registry.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "names",
+          "type": "Document List",
+          "description": "Document List Service entries in the universal name registry. Each document (IData object) in the list represents a service entry in the universal-name registry. (There is one entry for every explicit universal name that has been defined on the server. Implicit universal names are not maintained in the registry.) Each document in the list contains the following information:",
+          "optional": false
+        },
+        {
+          "name": "universalName",
+          "type": "Document",
+          "description": "Document The universal name associated with the entry. This document contains the following information:",
+          "optional": false
+        },
+        {
+          "name": "namespaceName",
+          "type": "String",
+          "description": "String Namespace portion of the universal name.",
+          "optional": false
+        },
+        {
+          "name": "localName",
+          "type": "String",
+          "description": "String Local portion of the universal name.",
+          "optional": false
+        },
+        {
+          "name": "svcName",
+          "type": "String",
+          "description": "String Fully qualified webMethods service name associated with the entry (for example, gl.post:postEntry ).",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-universalname-folder#Apub_universName_list__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "To return the entire contents of the universal-name registry, use the pub.universalName:listAll service."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.universalName:listAll",
+      "folder": "UNIVERSALNAME",
+      "description": "WmPublic. Returns the contents of the current universal-name registry, including services and document types.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "names",
+          "type": "Document List",
+          "description": "Document List Entries in the universal name registry. Each document (IData object) in the list represents an entry in the universal-name registry. There is one entry for every explicit universal name that has been defined on the server. Implicit universal names are not maintained in the registry. Each document in the list contains the following information:",
+          "optional": false
+        },
+        {
+          "name": "universalName",
+          "type": "Document",
+          "description": "Document Universal name associated with the entry. This document contains the following information:",
+          "optional": false
+        },
+        {
+          "name": "namespaceName",
+          "type": "String",
+          "description": "String Namespace portion of the universal name.",
+          "optional": false
+        },
+        {
+          "name": "localName",
+          "type": "String",
+          "description": "String Local portion of the universal name.",
+          "optional": false
+        },
+        {
+          "name": "svcName",
+          "type": "String",
+          "description": "String Fully qualified Integration Server service name or document type name associated with the entry (for example, gl.post:postEntry ).",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-universalname-folder#A42750__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "To return a list of the services in the universal-name registry only, use the pub.universalName:listservice."
+          ]
+        }
+      ]
+    }
+  ]
+}

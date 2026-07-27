@@ -1,0 +1,16 @@
+# MCP Server Configuration
+# User-specific configuration with credentials
+mcp.json
+
+# npm logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Made with Bob

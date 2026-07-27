@@ -1,0 +1,171 @@
+{
+  "folder": "STREAMPROCESSING",
+  "total_services": 1,
+  "services": [
+    {
+      "name": "pub.streamProcessing:combineCalculations",
+      "folder": "STREAMPROCESSING",
+      "description": "",
+      "inputs": [
+        {
+          "name": "fromCalculations",
+          "type": "Document",
+          "description": "Document . A document (IData object) containing the values to combine with toCalculations .",
+          "optional": false
+        },
+        {
+          "name": "count",
+          "type": "String",
+          "description": "String . Optional. Number of entries in the result set for the window. The supplied value must be a number that is represented as a String.",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "String",
+          "description": "String . Optional. Maximum value for the parameter in the window to which the CALCULATE step was applied. The supplied value must be a number that is represented as a String.",
+          "optional": false
+        },
+        {
+          "name": "min",
+          "type": "String",
+          "description": "String . Optional. Minimum value for the parameter in the window to which the CALCULATE step was applied. The supplied value must be a number that is represented as a String.",
+          "optional": false
+        },
+        {
+          "name": "sum",
+          "type": "String",
+          "description": "String . Optional. Sum of the values for the parameter in the window to which the CALCULATE step was applied. The supplied value must be a number that is represented as a String.",
+          "optional": false
+        },
+        {
+          "name": "first",
+          "type": "Object",
+          "description": "Object . Optional. The first value for the parameter in the window to which the CALCULATE step was applied.",
+          "optional": false
+        },
+        {
+          "name": "last",
+          "type": "Object",
+          "description": "Object . Optional. The last value for the parameter in the window to which the CALCULATE step was applied.",
+          "optional": false
+        },
+        {
+          "name": "toCalculations",
+          "type": "Document",
+          "description": "Document . A document (IData object) containing the calculations to combine with fromCalculations .",
+          "optional": false
+        },
+        {
+          "name": "count",
+          "type": "String",
+          "description": "String . Optional. Number of entries in the result set for the window. The supplied value must be a number that is represented as a String.",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "String",
+          "description": "String . Optional. Maximum value for the parameter in the window to which the CALCULATE step was applied. The supplied value must be a number that is represented as a String.",
+          "optional": false
+        },
+        {
+          "name": "min",
+          "type": "String",
+          "description": "String . Optional. Minimum value for the parameter in the window to which the CALCULATE step was applied. The supplied value must be a number that is represented as a String.",
+          "optional": false
+        },
+        {
+          "name": "sum",
+          "type": "String",
+          "description": "String . Optional. Sum of the values for the parameter in the window to which the CALCULATE step was applied. The supplied value must be a number that is represented as a String.",
+          "optional": false
+        },
+        {
+          "name": "first",
+          "type": "Object",
+          "description": "Object . Optional. The first value for the parameter in the window to which the CALCULATE step was applied.",
+          "optional": false
+        },
+        {
+          "name": "last",
+          "type": "Object",
+          "description": "Object . Optional. The last value for the parameter in the window to which the CALCULATE step was applied.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "toCalculations",
+          "type": "Document",
+          "description": "Document . The toCalculations document (IData object) combined with the values in fromCalculations .",
+          "optional": false
+        },
+        {
+          "name": "average",
+          "type": "String",
+          "description": "String Conditional. Average value calculated from the combined sum and count. Computed as sum divided by count, rounded to 3 decimal places. This value is returned only if both sum and count were included in fromCalculations and/or toCalculations, and count is not zero.",
+          "optional": false
+        },
+        {
+          "name": "count",
+          "type": "String",
+          "description": "String Conditional. Combined count from the calculations. Sum of the input toCalculations/count and the input fromCalculations/count . This value is returned only if count was included in fromCalculations and/or toCalculations.",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "String",
+          "description": "String Conditional. Maximum value in the combined result calculations for the parameter to which the CALCULATE step was applied. This value is returned only if max was included in fromCalculations and/or toCalculations.",
+          "optional": false
+        },
+        {
+          "name": "min",
+          "type": "String",
+          "description": "String Conditional. Minimum value in the combined result calculations for the parameter to which the CALCULATE step was applied. This value is returned only if min was included in fromCalculations and/or toCalculations.",
+          "optional": false
+        },
+        {
+          "name": "sum",
+          "type": "String",
+          "description": "String Conditional. Sum of the sum values in the combined results sets for the parameter to which the CALCULATE step was applied. This value is returned only if sum was included in fromCalculations and/or toCalculations.",
+          "optional": false
+        },
+        {
+          "name": "first",
+          "type": "Object",
+          "description": "Object Conditional. The first value in the combined results for the parameter to which the CALCULATE step was applied. This value is returned only if first was included in fromCalculations and/or toCalculations.",
+          "optional": false
+        },
+        {
+          "name": "last",
+          "type": "Object",
+          "description": "Object Conditional. The last value in the combined results for the parameter to which the CALCULATE step was applied. This value is returned only if last was included in fromCalculations and/or toCalculations.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-stream-processing-folder#pub-streamProcessing-combineCalc__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "The CALCULATE step in event processing applies to a specific parameter. The pub.streamProcessing:combineCalculations service combines calculations performed on the same parameter in multiple windows. The service could combine two windows or add the current window with running calculations.",
+            "For example, if the fromCalculations specifies:",
+            "count=10 | max=5 | sum=30",
+            "And toCalculations specifies:",
+            "count=10 | max=3 | sum=20",
+            "The result of pub.streamProcessing:combineCalculations has toCalculations with:",
+            "count=20 | max=5 | sum=50",
+            "If you next execute pub.streamProcessing:combineCalculations to combine the running toCalculations with the following fromCalculations from the current window:",
+            "count=5 | max=6 | sum=10",
+            "The resulting running calculations are:",
+            "count=25 | max=6 | sum=60",
+            "A common use case for the pub.streamProcessing:combineCalculations service is to maintain running calculations that span multiple windows. For example, if you had an event trigger that produced calculations for each minute of the day, you could use this service to cache the results for the entire day.",
+            "This can be done in the event trigger target service using the following steps:",
+            "- Fetch the running calculations from the cache.",
+            "- Combine the current window's calculations with the running calculations using the pub.streamProcessing:combineCalculations service.",
+            "- Write the new calculations back to the cache."
+          ]
+        }
+      ]
+    }
+  ]
+}

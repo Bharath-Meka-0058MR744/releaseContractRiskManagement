@@ -1,0 +1,42 @@
+{
+  "mcpServers": {
+    "flow-pilot-mcp-server": {
+      "command": "node",
+      "args": ["/Users/bharathmeka/Documents/sw-academy/.bob/skills/flow-pilot/deployer/mcp/lib/mcp-fsl-server.js"],
+      "env": {
+        "IS_BASE_URL": "http://localhost:5555",
+        "IS_USERNAME": "username",
+        "IS_PASSWORD": "password",
+        "GIT_USERNAME": "your-github-username",
+        "GIT_TOKEN": "your-git-token",
+        "GIT_PROVIDER": "github",
+        "GIT_EMAIL": "optional-email@example.com"
+      },
+      "alwaysAllow": [
+        "validate_fsl",
+        "generate_flow",
+        "generate_fsl_from_service",
+        "bulk_generate_flows",
+        "validate_flatfile",
+        "generate_flatfile",
+        "validate_doctype",
+        "generate_doctype",
+        "format_doctype",
+        "validate_adsl",
+        "generate_jdbc_service",
+        "format_adsl",
+        "create_package",
+        "activate_package",
+        "create_folder",
+        "execute_assets",
+        "export_package",
+        "create_git_repository",
+        "push_package_to_git",
+        "extract_package_zip",
+        "listPackages",
+        "getPackageServices",
+        "testConnection"
+      ]
+    }
+  }
+}

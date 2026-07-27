@@ -1,0 +1,901 @@
+{
+  "folder": "MATH",
+  "total_services": 22,
+  "services": [
+    {
+      "name": "pub.math:absoluteValue",
+      "folder": "MATH",
+      "description": "WmPublic. Returns the absolute value of the input number.",
+      "inputs": [
+        {
+          "name": "num",
+          "type": "String",
+          "description": "String Number whose absolute value is to be returned.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positiveNumber",
+          "type": "String",
+          "description": "String Absolute value of the input number.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A_Toc462907973__title__1"
+    },
+    {
+      "name": "pub.math:addFloatList",
+      "folder": "MATH",
+      "description": "WmPublic. Adds a list of floating point numbers (represented in a string list) and returns the sum.",
+      "inputs": [
+        {
+          "name": "numList",
+          "type": "String List",
+          "description": "String List Numbers (floating point numbers represented in a string list) to add.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String Sum of the numbers in numList . If a sum cannot be produced, value contains one of the following:",
+          "optional": false
+        },
+        {
+          "name": "Infinity",
+          "type": "",
+          "description": "The computation produces a positive value that overflows the representable range of a float type.",
+          "optional": false
+        },
+        {
+          "name": "-Infinity",
+          "type": "",
+          "description": "The computation produces a negative value that overflows the representable range of a float type.",
+          "optional": false
+        },
+        {
+          "name": "0.0",
+          "type": "",
+          "description": "The computation produces a value that underflows the representable range of a float type (for example, adding a number to infinity).",
+          "optional": false
+        },
+        {
+          "name": "NaN",
+          "type": "",
+          "description": "The computation produces a value that cannot be represented as a number (for example, any operation that uses NaN as input, such as 10.0 + NaN = NaN).",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A68596__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Make sure the strings that are passed to the service in numList are in a locale-neutral format (that is, using the pattern -####.##). Passing locally formatted strings may result in unexpected results. For example, calling pub.math:addFloats in a German locale with the arguments 1,23 and 2,34 will result in the value 357, not 3.57 or 3,57."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:addFloats",
+      "folder": "MATH",
+      "description": "WmPublic. Adds one floating point number (represented as a String) to another and returns the sum.",
+      "inputs": [
+        {
+          "name": "num1",
+          "type": "String",
+          "description": "String Number to add.",
+          "optional": false
+        },
+        {
+          "name": "num2",
+          "type": "String",
+          "description": "String Number to add.",
+          "optional": false
+        },
+        {
+          "name": "precision",
+          "type": "String",
+          "description": "String Optional. Number of decimal places to which the sum will be rounded. The default value is null. The precision parameter, if specified, will override the behavior set by the watt.server.math.floatOperation.mode property. For information about the watt.server.math.floatOperation.mode property, see the IBM webMethods Integration Server Administrator’s Guide .",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String Sum of the numbers in num1 and num2 . If a sum cannot be produced, value contains one of the following:",
+          "optional": false
+        },
+        {
+          "name": "Infinity",
+          "type": "",
+          "description": "The computation produces a positive value that overflows the representable range of a float type.",
+          "optional": false
+        },
+        {
+          "name": "-Infinity",
+          "type": "",
+          "description": "The computation produces a negative value that overflows the representable range of a float type.",
+          "optional": false
+        },
+        {
+          "name": "0.0",
+          "type": "",
+          "description": "The computation produces a value that underflows the representable range of a float type (for example, adding a number to infinity).",
+          "optional": false
+        },
+        {
+          "name": "NaN",
+          "type": "",
+          "description": "The computation produces a value that cannot be represented as a number (for example, any operation that uses NaN as input, such as 10.0 + NaN = NaN).",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A_Toc462907974__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Make sure the strings that are passed to the service in num1andnum2 are in a locale-neutral format (that is, using the pattern -####.##). Passing locally formatted strings may result in unexpected results. For example, calling pub.math:addFloats in a German locale with the arguments 1,23 and 2,34 will result in the value 357, not 3.57 or 3,57.",
+            "Use the watt.server.math.floatOperation.mode property to specify whether the pub.math:addFloats service return the exact result of an operation involving two floating point numbers, the result as calculated by the JVM, or the result based on a fixed number of decimal places. For information about the watt.server.math.floatOperation.mode property, see the IBM webMethods Integration Server Administrator’s Guide ."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:addIntList",
+      "folder": "MATH",
+      "description": "WmPublic. Adds a list of integers (represented in a String list) and returns the sum.",
+      "inputs": [
+        {
+          "name": "numList",
+          "type": "String List",
+          "description": "String List Numbers (integers represented as Strings) to add.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String Sum of the numbers in numList .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A_Toc462907975__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Make sure the strings that are passed to the service in numList are in a locale-neutral format (that is, using the pattern -####.##). Passing locally formatted strings may result in unexpected results. For example, calling pub.math:addFloats in a German locale with the arguments 1,23 and 2,34 will result in the value 357, not 3.57 or 3,57."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:addInts",
+      "folder": "MATH",
+      "description": "WmPublic. Adds one integer (represented as a String) to another and returns the sum.",
+      "inputs": [
+        {
+          "name": "num1",
+          "type": "String",
+          "description": "String Number (integer represented as a String) to add.",
+          "optional": false
+        },
+        {
+          "name": "num2",
+          "type": "String",
+          "description": "String Number (integer represented as a String) to add.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String Sum of num1 and num2 .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A_Toc462907976__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Make sure the result of your calculation is less than 64 bits in width (the maximum width for the long data type). If the result exceeds this limit, it will generate a data overflow.",
+            "Make sure the strings that are passed to the service in num1andnum2 are in a locale-neutral format (that is, using the pattern -####.##). Passing locally formatted strings may result in unexpected results. For example, calling pub.math:addFloats in a German locale with the arguments 1,23 and 2,34 will result in the value 357, not 3.57 or 3,57."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:addObjects",
+      "folder": "MATH",
+      "description": "WmPublic. Adds one java.lang.Number object to another and returns the sum.",
+      "inputs": [
+        {
+          "name": "num1",
+          "type": "java.lang.Number",
+          "description": "java.lang.Number Number to add. See the Usage Notes for supported sub-classes.",
+          "optional": false
+        },
+        {
+          "name": "num2",
+          "type": "java.lang.Number",
+          "description": "java.lang.Number Number to add. See the Usage Notes for supported sub-classes.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "java.lang.Number",
+          "description": "java.lang.Number Sum of the numeric values of num1 and num2 .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#Apub_math_addObjects__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service accepts the following sub-classes of java.lang.Number: java.lang.Byte, java.lang.Double, java.lang.Float, java.lang.Integer, java.lang.Long, java.lang.Short.",
+            "This service applies the following rules for binary numeric promotion to the operands in order:",
+            "- If either operand is of type Double, the other is converted to Double.",
+            "- Otherwise, if either operand is of type Float, the other is converted to Float.",
+            "- Otherwise, if either operand is of type Long, the other is converted to Long.",
+            "- Otherwise, both operands are converted to type Integer.",
+            "These promotion rules mirror the Java rules for numeric promotion of numeric types."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:divideFloats",
+      "folder": "MATH",
+      "description": "WmPublic. Divides one floating point number (represented as a String) by another (num1/num2) and returns the quotient.",
+      "inputs": [
+        {
+          "name": "num1",
+          "type": "String",
+          "description": "String Number (floating point number represented as a String) that is the dividend.",
+          "optional": false
+        },
+        {
+          "name": "num2",
+          "type": "String",
+          "description": "String Number (floating point number represented as a String) that is the divisor.",
+          "optional": false
+        },
+        {
+          "name": "precision",
+          "type": "String",
+          "description": "String Optional. Number of decimal places to which the quotient will be rounded. The default value is null. The precision parameter, if specified, will override the behavior set by the watt.server.math.floatOperation.mode property. For information about the watt.server.math.floatOperation.mode property, see the IBM webMethods Integration Server Administrator’s Guide .",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String The quotient of num1 / num2 . If a quotient cannot be produced, value contains one of the following:",
+          "optional": false
+        },
+        {
+          "name": "Infinity",
+          "type": "",
+          "description": "The computation produces a positive value that overflows the representable range of a float type.",
+          "optional": false
+        },
+        {
+          "name": "-Infinity",
+          "type": "",
+          "description": "The computation produces a negative value that overflows the representable range of a float type.",
+          "optional": false
+        },
+        {
+          "name": "0.0",
+          "type": "",
+          "description": "The computation produces a value that underflows the representable range of a float type (for example, dividing a number by infinity).",
+          "optional": false
+        },
+        {
+          "name": "NaN",
+          "type": "",
+          "description": "The computation produces a value that cannot be represented as a number (for example, the result of an illegal operation such as dividing zero by zero or any operation that uses NaN as input, such as 10.0 + NaN = NaN).",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A_Toc462907977__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Make sure the strings that are passed to the service in num1andnum2 are in a locale-neutral format (that is, using the pattern -####.##). Passing locally formatted strings may result in unexpected results. For example, calling pub.math:addFloats in a German locale with the arguments 1,23 and 2,34 will result in the value 357, not 3.57 or 3,57.",
+            "Use the watt.server.math.floatOperation.mode property to specify whether the pub.math:divideFloats service return the exact result of an operation involving two floating point numbers, the result as calculated by the JVM, or the result based on a fixed number of decimal places. For information about the watt.server.math.floatOperation.mode property, see the IBM webMethods Integration Server Administrator’s Guide ."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:divideInts",
+      "folder": "MATH",
+      "description": "WmPublic. Divides one integer (represented as a String) by another (num1/num2) and returns the quotient.",
+      "inputs": [
+        {
+          "name": "num1",
+          "type": "String",
+          "description": "String Number (integer represented as a String) that is the dividend.",
+          "optional": false
+        },
+        {
+          "name": "num2",
+          "type": "String",
+          "description": "String Number (integer represented as a String) that is the divisor.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String The quotient of num1 / num2 .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A_Toc462907978__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Make sure the strings that are passed to the service in num1andnum2 are in a locale-neutral format (that is, using the pattern -####.##). Passing locally formatted strings may result in unexpected results. For example, calling pub.math:addFloats in a German locale with the arguments 1,23 and 2,34 will result in the value 357, not 3.57 or 3,57."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:divideObjects",
+      "folder": "MATH",
+      "description": "WmPublic. Divides one java.lang.Number object by another (num1/num2) and returns the quotient.",
+      "inputs": [
+        {
+          "name": "num1",
+          "type": "java.lang.Number",
+          "description": "java.lang.Number Number that is the dividend. See the Usage Notes for supported sub-classes.",
+          "optional": false
+        },
+        {
+          "name": "num2",
+          "type": "java.lang.Number",
+          "description": "java.lang.Number Number that is the divisor. See the Usage Notes for supported sub-classes.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "java.lang.Number",
+          "description": "java.lang.Number Quotient of num1 / num2 .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#Apub_math_divideObjects__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service accepts the following sub-classes of java.lang.Number: java.lang.Byte, java.lang.Double, java.lang.Float, java.lang.Integer, java.lang.Long, java.lang.Short.",
+            "This service applies the following rules for binary numeric promotion to the operands in order:",
+            "- If either operand is of type Double, the other is converted to Double.",
+            "- Otherwise, if either operand is of type Float, the other is converted to Float.",
+            "- Otherwise, if either operand is of type Long, the other is converted to Long.",
+            "- Otherwise, both operands are converted to type Integer.",
+            "These promotion rules mirror the Java rules for numeric promotion of numeric types."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:max",
+      "folder": "MATH",
+      "description": "WmPublic. Returns the largest number from a list of numbers.",
+      "inputs": [
+        {
+          "name": "numList",
+          "type": "String List",
+          "description": "String List List of numbers from which the largest number is to be returned.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "maxValue",
+          "type": "String",
+          "description": "String Largest number from the list of numbers.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A32337__title__1"
+    },
+    {
+      "name": "pub.math:min",
+      "folder": "MATH",
+      "description": "WmPublic. Returns smallest number from a list of numbers.",
+      "inputs": [
+        {
+          "name": "numList",
+          "type": "String List",
+          "description": "String List List of numbers from which the smallest number is to be returned.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minValue",
+          "type": "String",
+          "description": "String Smallest number from the list of numbers.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A31815__title__1"
+    },
+    {
+      "name": "pub.math:multiplyFloatList",
+      "folder": "MATH",
+      "description": "WmPublic. Multiplies a list of floating point numbers (represented in a String list) and returns the product.",
+      "inputs": [
+        {
+          "name": "numList",
+          "type": "String List",
+          "description": "String List Numbers (floating point numbers represented as Strings) to multiply.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String Product of the numbers in numlist . If a product cannot be produced, value contains one of the following:",
+          "optional": false
+        },
+        {
+          "name": "Infinity",
+          "type": "",
+          "description": "The computation produces a positive value that overflows the representable range of a float type.",
+          "optional": false
+        },
+        {
+          "name": "-Infinity",
+          "type": "",
+          "description": "The computation produces a negative value that overflows the representable range of a float type.",
+          "optional": false
+        },
+        {
+          "name": "0.0",
+          "type": "",
+          "description": "The computation produces a value that underflows the representable range of a float type (for example, multiplying a number by infinity).",
+          "optional": false
+        },
+        {
+          "name": "NaN",
+          "type": "",
+          "description": "The computation produces a value that cannot be represented as a number (for example, the result of an illegal operation such as multiplying zero by zero or any operation that uses NaN as input, such as 10.0 + NaN = NaN).",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A_Toc462907979__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Make sure the strings that are passed to the service in numList are in a locale-neutral format (that is, using the pattern -####.##). Passing locally formatted strings may result in unexpected results. For example, calling pub.math:addFloats in a German locale with the arguments 1,23 and 2,34 will result in the value 357, not 3.57 or 3,57."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:multiplyFloats",
+      "folder": "MATH",
+      "description": "WmPublic. Multiples one floating point number (represented as String) by another and returns the product.",
+      "inputs": [
+        {
+          "name": "num1",
+          "type": "String",
+          "description": "String Number (floating point number represented as a String) to multiply.",
+          "optional": false
+        },
+        {
+          "name": "num2",
+          "type": "String",
+          "description": "String Number (floating point number represented as a String) to multiply.",
+          "optional": false
+        },
+        {
+          "name": "precision",
+          "type": "String",
+          "description": "String Optional. Number of decimal places to which the product will be rounded. The default value is null. The precision parameter, if specified, will override the behavior set by the watt.server.math.floatOperation.mode property. For information about the watt.server.math.floatOperation.mode property, see the IBM webMethods Integration Server Administrator’s Guide .",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String Product of the numeric values of num1 and num2 . If a product cannot be produced, value contains one of the following:",
+          "optional": false
+        },
+        {
+          "name": "Infinity",
+          "type": "",
+          "description": "The computation produces a positive value that overflows the representable range of a float type.",
+          "optional": false
+        },
+        {
+          "name": "-Infinity",
+          "type": "",
+          "description": "The computation produces a negative value that overflows the representable range of a float type.",
+          "optional": false
+        },
+        {
+          "name": "0.0",
+          "type": "",
+          "description": "The computation produces a value that underflows the representable range of a float type (for example, multiplying a number by infinity).",
+          "optional": false
+        },
+        {
+          "name": "NaN",
+          "type": "",
+          "description": "The computation produces a value that cannot be represented as a number (for example, the result of an illegal operation such as multiplying zero by zero or any operation that uses NaN as input, such as 10.0 + NaN = NaN).",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A_Toc462907980__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Make sure the strings that are passed to the service in num1andnum2 are in a locale-neutral format (that is, using the pattern -####.##). Passing locally formatted strings may result in unexpected results. For example, calling pub.math:addFloats in a German locale with the arguments 1,23 and 2,34 will result in the value 357, not 3.57 or 3,57.",
+            "Use the watt.server.math.floatOperation.mode property to specify whether the pub.math:multiplyFloats service return the exact result of an operation involving two floating point numbers, the result as calculated by the JVM, or the result based on a fixed number of decimal places. See IBM webMethods Integration Server Administrator’s Guide for more information about the watt.server.math.floatOperation.mode property."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:multiplyIntList",
+      "folder": "MATH",
+      "description": "WmPublic. Multiplies a list of integers (represented in a String list) and returns the product.",
+      "inputs": [
+        {
+          "name": "numList",
+          "type": "String List",
+          "description": "String List Numbers (floating point numbers represented as Strings) to multiply.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String Product of the numbers in numList .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A_Toc462907981__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Make sure the result of your calculation is less than 64 bits in width (the maximum width for the long data type). If the result exceeds this limit, it will generate a data overflow.",
+            "Make sure the strings that are passed to the service in numList are in a locale-neutral format (that is, using the pattern -####.##). Passing locally formatted strings may result in unexpected results. For example, calling pub.math:addFloats in a German locale with the arguments 1,23 and 2,34 will result in the value 357, not 3.57 or 3,57."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:multiplyInts",
+      "folder": "MATH",
+      "description": "WmPublic. Multiplies one integer (represented as a String) by another and returns the product.",
+      "inputs": [
+        {
+          "name": "num1",
+          "type": "String",
+          "description": "String Number (integer represented as a String) to multiply.",
+          "optional": false
+        },
+        {
+          "name": "num2",
+          "type": "String",
+          "description": "String Number (integer represented as a String) to multiply.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String Product of num1 and num2 .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A_Toc462907982__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Make sure the result of your calculation is less than 64 bits in width (the maximum width for the long data type). If the result exceeds this limit, it will generate a data overflow.",
+            "Make sure the strings that are passed to the service in num1andnum2 are in a locale-neutral format (that is, using the pattern -####.##). Passing locally formatted strings may result in unexpected results. For example, calling pub.math:addFloats in a German locale with the arguments 1,23 and 2,34 will result in the value 357, not 3.57 or 3,57."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:multiplyObjects",
+      "folder": "MATH",
+      "description": "WmPublic. Multiplies one java.lang.Number object by another and returns the product.",
+      "inputs": [
+        {
+          "name": "num1",
+          "type": "java.lang.Number",
+          "description": "java.lang.Number Number to multiply. See the Usage Notes for supported sub-classes.",
+          "optional": false
+        },
+        {
+          "name": "num2",
+          "type": "java.lang.Number",
+          "description": "java.lang.Number Number to multiply. See the Usage Notes for supported sub-classes.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "java.lang.Number",
+          "description": "java.lang.Number Product of num1 and num2 .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#Apub_math_multiplyObjects__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service accepts the following sub-classes of java.lang.Number: java.lang.Byte, java.lang.Double, java.lang.Float, java.lang.Integer, java.lang.Long, java.lang.Short.",
+            "This service applies the following rules for binary numeric promotion to the operands in order:",
+            "- If either operand is of type Double, the other is converted to Double.",
+            "- Otherwise, if either operand is of type Float, the other is converted to Float.",
+            "- Otherwise, if either operand is of type Long, the other is converted to Long.",
+            "- Otherwise, both operands are converted to type Integer.",
+            "These promotion rules mirror the Java rules for numeric promotion of numeric types."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:randomDouble",
+      "folder": "MATH",
+      "description": "WmPublic. Returns the next pseudorandom, uniformly distributed double between 0.0 and 1.0. Random number generators are often referred to as pseudorandom number generators because the numbers produced tend to repeat themselves over time.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "number",
+          "type": "String",
+          "description": "String Generated random number.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#Apub_math_randomDouble__title__1"
+    },
+    {
+      "name": "pub.math:roundNumber",
+      "folder": "MATH",
+      "description": "WmPublic. Returns a rounded number.",
+      "inputs": [
+        {
+          "name": "num",
+          "type": "String",
+          "description": "String Number to be rounded.",
+          "optional": false
+        },
+        {
+          "name": "numberOfDigits",
+          "type": "String",
+          "description": "String Specifies the number of digits to which you want to round the number.",
+          "optional": false
+        },
+        {
+          "name": "roundingMode",
+          "type": "String",
+          "description": "String Optional. Specifies the rounding method. Valid values for the roundingMode parameter are RoundHalfUp, RoundUp, RoundDown, RoundCeiling, RoundFloor, RoundHalfDown, and RoundHalfEven. The default value is RoundHalfUp.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "roundedNumber",
+          "type": "String",
+          "description": "String The rounded number.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A18955__title__1"
+    },
+    {
+      "name": "pub.math:subtractFloats",
+      "folder": "MATH",
+      "description": "WmPublic. Subtracts one floating point number (represented as a String) from another and returns the difference.",
+      "inputs": [
+        {
+          "name": "num1",
+          "type": "String",
+          "description": "String Number (floating point number represented as a String).",
+          "optional": false
+        },
+        {
+          "name": "num2",
+          "type": "String",
+          "description": "String Number (floating point number represented as a String) to subtract from num1 .",
+          "optional": false
+        },
+        {
+          "name": "precision",
+          "type": "String",
+          "description": "String Optional. Number of decimal places to which the difference will be rounded. The default value is null. The precision parameter, if specified, will override the behavior set by the watt.server.math.floatOperation.mode property. For information about the watt.server.math.floatOperation.mode property, see the IBM webMethods Integration Server Administrator’s Guide .",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String Difference of num1 - num2 . If a difference cannot be produced, value contains one of the following:",
+          "optional": false
+        },
+        {
+          "name": "Infinity",
+          "type": "",
+          "description": "The computation produces a positive value that overflows the representable range of a float type.",
+          "optional": false
+        },
+        {
+          "name": "-Infinity",
+          "type": "",
+          "description": "The computation produces a negative value that overflows the representable range of a float type.",
+          "optional": false
+        },
+        {
+          "name": "0.0",
+          "type": "",
+          "description": "The computation produces a value that underflows the representable range of a float type (for example, subtracting a number from infinity).",
+          "optional": false
+        },
+        {
+          "name": "NaN",
+          "type": "",
+          "description": "The computation produces a value that cannot be represented as a number (for example, the result of an illegal operation such as multiplying zero by zero or any operation that uses NaN as input, such as 10.0 - NaN = NaN).",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#Apub_math_subtractFloats__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Make sure the strings that are passed to the service in num1andnum2 are in a locale-neutral format (that is, using the pattern -####.##). Passing locally formatted strings may result in unexpected results. For example, calling pub.math:addFloats in a German locale with the arguments 1,23 and 2,34 will result in the value 357, not 3.57 or 3,57.",
+            "Use the watt.server.math.floatOperation.mode property to specify whether the pub.math:subtractFloats service return the exact result of an operation involving two floating point numbers, the result as calculated by the JVM, or the result based on a fixed number of decimal places. For more information about the watt.server.math.floatOperation.mode property, see IBM webMethods Integration Server Administrator’s Guide"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:subtractInts",
+      "folder": "MATH",
+      "description": "WmPublic. Subtracts one integer (represented as a String) from another and returns the difference.",
+      "inputs": [
+        {
+          "name": "num1",
+          "type": "String",
+          "description": "String Number (integer represented as a String).",
+          "optional": false
+        },
+        {
+          "name": "num2",
+          "type": "String",
+          "description": "String Number (integer represented as a String) to subtract from num1 .",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String Difference of num1 - num2 .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A_Toc462907984__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Make sure the result of your calculation is less than 64 bits in width (the maximum width for the long data type). If the result exceeds this limit, it will generate a data overflow.",
+            "Make sure the strings that are passed to the service in num1 andnum2 are in a locale-neutral format (that is, using the pattern -####.##). Passing locally formatted strings may result in unexpected results. For example, calling pub.math:addFloats in a German locale with the arguments 1,23 and 2,34 will result in the value 357, not 3.57 or 3,57."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:subtractObjects",
+      "folder": "MATH",
+      "description": "WmPublic. Subtracts one java.lang.Number object from another and returns the difference.",
+      "inputs": [
+        {
+          "name": "num1",
+          "type": "java.lang.Number",
+          "description": "java.lang.Number Number. See the Usage Notes for supported sub-classes.",
+          "optional": false
+        },
+        {
+          "name": "num2",
+          "type": "java.lang.Number",
+          "description": "java.lang.Number Number to subtract from num1 . See Usage Notes for supported sub-classes.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "java.lang.Number",
+          "description": "java.lang.Number Difference of num1 - num2 .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#Apub_math_subtractrObjects__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service accepts the following sub-classes of java.lang.Number: java.lang.Byte, java.lang.Double, java.lang.Float, java.lang.Integer, java.lang.Long, java.lang.Short.",
+            "This service applies the following rules for binary numeric promotion to the operands. The following rules are applied in order:",
+            "- If either operand is of type Double, the other is converted to Double.",
+            "- Otherwise, if either operand is of type Float, the other is converted to Float.",
+            "- Otherwise, if either operand is of type Long, the other is converted to Long.",
+            "- Otherwise, both operands are converted to type Integer.",
+            "These promotion rules mirror the Java rules for numeric promotion of numeric types."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.math:toNumber",
+      "folder": "MATH",
+      "description": "WmPublic. Converts a string to numeric data type.",
+      "inputs": [
+        {
+          "name": "num",
+          "type": "String",
+          "description": "String Number (represented as a string) to be converted to numeric format.",
+          "optional": false
+        },
+        {
+          "name": "convertAs",
+          "type": "String",
+          "description": "String Optional. Specifies the Java numeric data type to which the num parameter is to be converted. Valid values for the convertAs parameter are java.lang.Double, java.lang.Float, java.lang.Integer,java.math.BigDecimal,java.math.BigInteger, java.lang.Long. The default value is java.lang.Double.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "num",
+          "type": "java.lang.Number",
+          "description": "java.lang.Number Converted numeric object.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-math-folder#A97287__title__1"
+    }
+  ]
+}

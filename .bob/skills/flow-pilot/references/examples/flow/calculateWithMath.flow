@@ -1,0 +1,126 @@
+service calculateWithMath (
+    input {
+        String price [required];
+        String quantity [required];
+        String taxRate [required];
+        String discountPercent;
+    }
+    output {
+        String subtotal;
+        String discountAmount;
+        String subtotalAfterDiscount;
+        String taxAmount;
+        String total;
+    }
+) {
+    TRY {
+        // Step 1: Calculate subtotal (price * quantity)
+        INVOKE pub.math:multiplyInts {
+            input {
+                copy price -> num1;
+                copy quantity -> num2;
+            }
+            output {
+                copy value -> subtotal;
+            }
+        }
+        
+        // Step 2: Calculate discount if provided
+        IF (discountPercent != null && discountPercent != "") {
+            // Calculate discount amount: subtotal * discountPercent / 100
+            INVOKE pub.math:multiplyInts {
+                input {
+                    copy subtotal -> num1;
+                    copy discountPercent -> num2;
+                }
+                output {
+                    copy value -> tempDiscount;
+                }
+            }
+            
+            MAP {
+                set divisor = "100";
+            }
+            
+            INVOKE pub.math:divideInts {
+                input {
+                    copy tempDiscount -> num1;
+                    copy divisor -> num2;
+                }
+                output {
+                    copy value -> discountAmount;
+                }
+            }
+            
+            // Calculate subtotal after discount
+            INVOKE pub.math:subtractInts {
+                input {
+                    copy subtotal -> num1;
+                    copy discountAmount -> num2;
+                }
+                output {
+                    copy value -> subtotalAfterDiscount;
+                }
+            }
+        }
+        ELSE {
+            MAP {
+                set discountAmount = "0";
+                copy subtotal -> subtotalAfterDiscount;
+            }
+        }
+        
+        // Step 3: Calculate tax amount: subtotalAfterDiscount * taxRate / 100
+        INVOKE pub.math:multiplyInts {
+            input {
+                copy subtotalAfterDiscount -> num1;
+                copy taxRate -> num2;
+            }
+            output {
+                copy value -> tempTax;
+            }
+        }
+        
+        MAP {
+            set divisor = "100";
+        }
+        
+        INVOKE pub.math:divideInts {
+            input {
+                copy tempTax -> num1;
+                copy divisor -> num2;
+            }
+            output {
+                copy value -> taxAmount;
+            }
+        }
+        
+        // Step 4: Calculate final total (subtotalAfterDiscount + taxAmount)
+        INVOKE pub.math:addInts {
+            input {
+                copy subtotalAfterDiscount -> num1;
+                copy taxAmount -> num2;
+            }
+            output {
+                copy value -> total;
+            }
+        }
+        
+        // Step 5: Clean up temporary variables
+        MAP {
+            drop tempDiscount;
+            drop tempTax;
+            drop divisor;
+        }
+    }
+    CATCH {
+        MAP {
+            copy $error -> errorMessage;
+            set subtotal = "Error";
+            set discountAmount = "Error";
+            set subtotalAfterDiscount = "Error";
+            set taxAmount = "Error";
+            set total = "Error calculating total";
+        }
+    }
+}

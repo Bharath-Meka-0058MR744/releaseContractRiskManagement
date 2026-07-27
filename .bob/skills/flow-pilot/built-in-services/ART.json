@@ -1,0 +1,1159 @@
+{
+  "folder": "ART",
+  "total_services": 33,
+  "services": [
+    {
+      "name": "pub.art:listRegisteredAdapters",
+      "folder": "ART",
+      "description": "WmART. Returns the display name and adapter type name of all registered adapters.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "registeredAdapterList",
+          "type": "Document List",
+          "description": "Document List Information for each adapter registered with the WmART package.",
+          "optional": false
+        },
+        {
+          "name": "adapterDisplayName",
+          "type": "String",
+          "description": "String The localized name that the Integration Server Administrator displays.",
+          "optional": false
+        },
+        {
+          "name": "adapterTypeName",
+          "type": "String",
+          "description": "String The name of the adapter as registered with the WmART package. This value can be used as input for the inventory services that take adapterTypeName as input.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-art-folder#A759931__title__1"
+    },
+    {
+      "name": "pub.art.connection:disableConnection",
+      "folder": "ART",
+      "description": "WmART. Disables a connection node.",
+      "inputs": [
+        {
+          "name": "connectionAlias",
+          "type": "String",
+          "description": "String Name of the connection node you want to disable.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A72380__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.connection:enableConnection"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.connection:enableConnection",
+      "folder": "ART",
+      "description": "WmART. Enables an existing connection node.",
+      "inputs": [
+        {
+          "name": "connectionAlias",
+          "type": "String",
+          "description": "String Name of the connection node you want to enable.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A20810__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.connection:disableConnection"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.connection:getConnectionStatistics",
+      "folder": "ART",
+      "description": "WmART. Returns current usage statistics for a connection node.",
+      "inputs": [
+        {
+          "name": "aliasName",
+          "type": "String",
+          "description": "String Name of the connection node for which you want usage statistics returned.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "connectionStatistics",
+          "type": "Document List",
+          "description": "Document List Information for each connection node.",
+          "optional": false
+        },
+        {
+          "name": "TotalConnections",
+          "type": "Integer",
+          "description": "Integer Current number of connection instances.",
+          "optional": false
+        },
+        {
+          "name": "BusyConnections",
+          "type": "Integer",
+          "description": "Integer Number of connections currently in use by services, notifications, and listeners.",
+          "optional": false
+        },
+        {
+          "name": "FreeConnections",
+          "type": "Integer",
+          "description": "Integer Total number of connections created and available for use.",
+          "optional": false
+        },
+        {
+          "name": "TotalHits",
+          "type": "Integer",
+          "description": "Integer Number of times this connection node successfully provided connections since the last reset.",
+          "optional": false
+        },
+        {
+          "name": "TotalMisses",
+          "type": "Integer",
+          "description": "Integer Number of times this connection node unsuccessfully provided connections since the last reset (when the request timed out).",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-art-folder#A32726__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.connection:queryConnectionState"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.connection:listAdapterConnections",
+      "folder": "ART",
+      "description": "WmART. Lists connection nodes associated with a specified adapter.",
+      "inputs": [
+        {
+          "name": "adapterTypeName",
+          "type": "String",
+          "description": "String The name of the adapter as registered with the WmART package.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "connectionDataList",
+          "type": "Document List",
+          "description": "Document List Information for each connection node registered with the specified adapter.",
+          "optional": false
+        },
+        {
+          "name": "connectionAlias",
+          "type": "String",
+          "description": "String The name of the connection node.",
+          "optional": false
+        },
+        {
+          "name": "packageName",
+          "type": "String",
+          "description": "String The name of the package in which the connection node resides.",
+          "optional": false
+        },
+        {
+          "name": "connectionState",
+          "type": "String",
+          "description": "String Current state of the connection node. The state will have one of these values: - disabled - Connection node is disabled - enabled - Connection node is enabled. - shuttingdown - Connection node is in the process of shutting down. - unknown - Connection node is registered but has not yet established its state.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-art-folder#A58174__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art:listRegisteredAdapters",
+            "- pub.art.connection:queryConnectionState"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.connection:queryConnectionState",
+      "folder": "ART",
+      "description": "WmART. Returns the current connection state (enabled/disabled) and error status for a connection node.",
+      "inputs": [
+        {
+          "name": "connectionAlias",
+          "type": "String",
+          "description": "String Name of the connection node for which you want the connection state and error status returned.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "connectionState",
+          "type": "String",
+          "description": "String Current connection state (enabled/disabled).",
+          "optional": false
+        },
+        {
+          "name": "hasError",
+          "type": "Boolean",
+          "description": "Boolean Flag indicating if any error was detected on connection. The values are: - true if an error was detected. - false if no error was detected.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-art-folder#A30217__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.connection:getConnectionStatistics",
+            "- pub.art.connection:enableConnection",
+            "- pub.art.connection:disableConnection"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.listener:disableListener",
+      "folder": "ART",
+      "description": "WmART. Disables a listener.",
+      "inputs": [
+        {
+          "name": "listenerName",
+          "type": "String",
+          "description": "String Name of the listener you want to disable. The listener should have a state of enabled or suspended .",
+          "optional": false
+        },
+        {
+          "name": "forceDisable",
+          "type": "String",
+          "description": "String Optional. Flag to disable the listener regardless of whether it is still waiting for data from a back-end resource. The string may have one of these values: - true to disable the listener. - false to keep the listener enabled.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A58883__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.listener:enableListener"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.listener:enableListener",
+      "folder": "ART",
+      "description": "WmART. Enables an existing listener.",
+      "inputs": [
+        {
+          "name": "listenerName",
+          "type": "String",
+          "description": "String Name of the listener you want to enable.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A69463__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If you do not enable the connection resource associated with the listener, this service will return without performing any action, and the listener will remain disabled. Therefore, you should invoke pub.art.listener:queryListenerState before calling this service to confirm that the listener has been enabled."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.listener:queryListenerState",
+            "- pub.art.listener:disableListener"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.listener:listAdapterListeners",
+      "folder": "ART",
+      "description": "WmART. Lists listeners associated with a specified adapter.",
+      "inputs": [
+        {
+          "name": "adapterTypeName",
+          "type": "String",
+          "description": "String The name of the adapter as registered with the WmART package.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "listenerDataList",
+          "type": "Document List",
+          "description": "Document List Information for each listener registered with the specified adapter.",
+          "optional": false
+        },
+        {
+          "name": "listenerNodeName",
+          "type": "String",
+          "description": "String The name of the listener.",
+          "optional": false
+        },
+        {
+          "name": "packageName",
+          "type": "String",
+          "description": "String The name of the package in which the listener resides.",
+          "optional": false
+        },
+        {
+          "name": "listenerEnabled",
+          "type": "String",
+          "description": "String Current state of the listener. The state will have one of these values: - disabled if the listener is disabled. - enabled if the listener is enabled. - enablePending if the listener is in the process of starting. - disablePending if the listener is in the process of disabling. - suspended if the listener is suspended. - suspendPending if the listener is in the process of suspending.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-art-folder#A82643__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art:listRegisteredAdapters",
+            "- pub.art.listener:queryListenerState"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.listener:queryListenerState",
+      "folder": "ART",
+      "description": "WmART. Returns the current state for a listener.",
+      "inputs": [
+        {
+          "name": "listenerName",
+          "type": "String",
+          "description": "String Name of the listener for which you want the current state returned.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "listenerState",
+          "type": "String",
+          "description": "String Current state of the listener. The state will have one of these values: - disabled if the listener is disabled. - enabled if the listener is enabled. - enablePending if the listener is in the process of starting. - disablePending if the listener is in the process of disabling. - suspended if the listener is suspended. - suspendPending if the listener is in the process of suspending.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-art-folder#A70926__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.listener:enableListener",
+            "- pub.art.listener:disableListener"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.listener:resumeListener",
+      "folder": "ART",
+      "description": "WmART. Resumes a specified listener.",
+      "inputs": [
+        {
+          "name": "listenerName",
+          "type": "String",
+          "description": "String The name of the suspended listener you want to resume. The service returns an error if you specify an invalid listener.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A38424__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If the requested transition is not valid (for example, trying to resume a disabled listener or a listener that is already resumed), the service ignores the request.",
+            "After you use this service, you can use pub.art.listener:queryListenerState to verify pub.art.listener:resumeListener correctly changed the state of the listener."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.listener:queryListenerState",
+            "- pub.art.listener:suspendListener"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.listener:setListenerNodeConnection",
+      "folder": "ART",
+      "description": "WmART. Changes the connection node used by a specified listener.",
+      "inputs": [
+        {
+          "name": "listenerName",
+          "type": "String",
+          "description": "String Name of the listener for which you want to change the connection node.",
+          "optional": false
+        },
+        {
+          "name": "connectionAlias",
+          "type": "String",
+          "description": "String Name of the new connection node to use with the listener.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A62349__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Calling this service for a listener that is disabled is permitted.",
+            "Calling this service for a listener that is suspended changes the state of the listener to disabled. The user must enable the listener before using it."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.listener:disableListener"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.listener:suspendListener",
+      "folder": "ART",
+      "description": "WmART. Suspends a specified listener.",
+      "inputs": [
+        {
+          "name": "listenerName",
+          "type": "String",
+          "description": "String The name of the listener you want to suspend. The service returns an error if you specify an invalid listener.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A51324__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If the requested transition is not valid (for example, trying to suspend a disabled listener or a listener that is already suspended), the service ignores the request.",
+            "After you use this service, you can use pub.art.listener:queryListenerState to verify pub.art.listener:suspendListener correctly changed the state of the listener."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.listener:queryListenerState",
+            "- pub.art.listener:resumeListener"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:disableListenerNotification",
+      "folder": "ART",
+      "description": "WmART. Disables a listener notification.",
+      "inputs": [
+        {
+          "name": "notificationName",
+          "type": "String",
+          "description": "String The name of the listener notification you want to disable.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A95533__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.notification:enableListenerNotification"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:disablePollingNotification",
+      "folder": "ART",
+      "description": "WmART. Disables a polling notification.",
+      "inputs": [
+        {
+          "name": "notificationName",
+          "type": "String",
+          "description": "String The name of the polling notification you want to disable. The polling notification should have a state of enabled or suspended .",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A62477__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.notification:enablePollingNotification"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:disablePublishEvents",
+      "folder": "ART",
+      "description": "WmART. Disables the publishing of events for an adapter notification.",
+      "inputs": [
+        {
+          "name": "notificationName",
+          "type": "String",
+          "description": "String The name of the notification for which you want to disable the publishing of events.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#idc6282d01-bff4-4f64-87c9-7576bcab7aa5__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.notification:enablePublishEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:enableListenerNotification",
+      "folder": "ART",
+      "description": "WmART. Enables an existing listener notification.",
+      "inputs": [
+        {
+          "name": "notificationName",
+          "type": "String",
+          "description": "String The name of the listener notification you want to enable.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A10061__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.notification:disableListenerNotification"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:enablePollingNotification",
+      "folder": "ART",
+      "description": "WmART. Enables an existing polling notification.",
+      "inputs": [
+        {
+          "name": "notificationName",
+          "type": "String",
+          "description": "String Name of the polling notification you want to enable.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A54879__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "You must schedule the polling notification before you can run this service. See your adapter user documentation for instructions to schedule the polling notification."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.notification:disablePollingNotification"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:enablePublishEvents",
+      "folder": "ART",
+      "description": "WmART. Enables the publishing of events for an adapter notification.",
+      "inputs": [
+        {
+          "name": "notificationName",
+          "type": "String",
+          "description": "String The name of the notification for which you want to enable the publishing of events.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#ide1fe5e59-99d4-4a1e-a250-4e8250549ff3__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.notification:disablePublishEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:listAdapterListenerNotifications",
+      "folder": "ART",
+      "description": "WmART. Lists the listener notifications associated with a specified adapter.",
+      "inputs": [
+        {
+          "name": "adapterTypeName",
+          "type": "String",
+          "description": "String The name of the adapter as registered with the WmART package.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "notificationDataList",
+          "type": "Document List",
+          "description": "Document List Information for each listener notification registered with the specified adapter.",
+          "optional": false
+        },
+        {
+          "name": "notificationNodeName",
+          "type": "String",
+          "description": "String The name of the listener notification.",
+          "optional": false
+        },
+        {
+          "name": "packageName",
+          "type": "String",
+          "description": "String The name of the package in which the listener notification resides.",
+          "optional": false
+        },
+        {
+          "name": "notificationEnabled",
+          "type": "String",
+          "description": "String The current state of the listener notification. The state will have one of these values: - no if the listener notification is disabled. - yes if the listener notification is enabled.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-art-folder#A50289__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art:listRegisteredAdapters",
+            "- pub.art.notification:queryListenerNotificationState"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:listAdapterPollingNotifications",
+      "folder": "ART",
+      "description": "WmART. Lists the polling notifications associated with a specified adapter.",
+      "inputs": [
+        {
+          "name": "adapterTypeName",
+          "type": "String",
+          "description": "String The name of the adapter as registered with the WmART package.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "notificationDataList",
+          "type": "Document List",
+          "description": "Document List Information for each polling notification registered with the specified adapter.",
+          "optional": false
+        },
+        {
+          "name": "notificationNodeName",
+          "type": "String",
+          "description": "String The name of the polling notification.",
+          "optional": false
+        },
+        {
+          "name": "packageName",
+          "type": "String",
+          "description": "String The name of the package in which the polling notification resides.",
+          "optional": false
+        },
+        {
+          "name": "notificationEnabled",
+          "type": "String",
+          "description": "String The current state of the polling notification. The state will have one of these values: - no if the polling notification is disabled. - yes if the polling notification is enabled. - pending if the polling notification is in the process of shutting down. - suspended if the polling notification is suspended.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-art-folder#A87986__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art:listRegisteredAdapters",
+            "- pub.art.notification:queryPollingNotificationState"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:queryListenerNotificationState",
+      "folder": "ART",
+      "description": "WmART. Returns the current state (enabled/disabled) for a listener notification.",
+      "inputs": [
+        {
+          "name": "notificationName",
+          "type": "String",
+          "description": "String The name of the listener notification for which you want the current state (enabled/disabled) returned.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "notificationState",
+          "type": "String",
+          "description": "String The current state (enabled/disabled) for the listener notification.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-art-folder#A25909__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.notification:enableListenerNotification",
+            "- pub.art.notification:disableListenerNotification"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:queryPollingNotificationState",
+      "folder": "ART",
+      "description": "WmART. Returns the current state for a polling notification.",
+      "inputs": [
+        {
+          "name": "notificationName",
+          "type": "String",
+          "description": "String The name of the polling notification for which you want the current state and schedule settings returned.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "notificationState",
+          "type": "String",
+          "description": "String The current state (enabled, disabled, pending disable, pending suspend, or suspended) for the polling notification.",
+          "optional": false
+        },
+        {
+          "name": "scheduleSettings",
+          "type": "IData",
+          "description": "IData Object that contains the notification's schedule settings as follows:",
+          "optional": false
+        },
+        {
+          "name": "notificationInterval",
+          "type": "Integer",
+          "description": "Integer Polling frequency of the notification.",
+          "optional": false
+        },
+        {
+          "name": "notificationOverlap",
+          "type": "Boolean",
+          "description": "Boolean Flags whether the notification can overlap. The values are: - true if the notification can overlap. - false if the notification cannot overlap.",
+          "optional": false
+        },
+        {
+          "name": "notificationImmediate",
+          "type": "Boolean",
+          "description": "Boolean Flags whether the notification can fire immediately. The values are: - true if the notification can fire immediately. - false if the notification cannot fire immediately.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-art-folder#A56019__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.notification:enablePollingNotification",
+            "- pub.art.notification:disablePollingNotification"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:resumePollingNotification",
+      "folder": "ART",
+      "description": "WmART. Resumes a specified polling notification node.",
+      "inputs": [
+        {
+          "name": "notificationName",
+          "type": "String",
+          "description": "String The name of the polling notification you want to resume. The service returns an error if you specify an invalid polling notification.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A59675__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If the requested transition is not valid (for example, trying to resume a disabled polling notification or a polling notification that is already resumed), the service ignores the request.",
+            "After you use this service, you can use pub.art.notification:queryPollingNotificationState to verify pub.art.notification:resumePollingNotification correctly changed the state of the polling notification to enabled."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.notification:queryPollingNotificationState",
+            "- pub.art.notification:suspendPollingNotification"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:setListenerNotificationNodeListener",
+      "folder": "ART",
+      "description": "WmART. Changes the listener used by a specified listener notification.",
+      "inputs": [
+        {
+          "name": "notificationName",
+          "type": "String",
+          "description": "String Name of the listener notification for which you want to change the listener.",
+          "optional": false
+        },
+        {
+          "name": "listenerNode",
+          "type": "String",
+          "description": "String Name of the new listener to use with the listener notification.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A18839__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service returns an error if the listener notification is enabled.",
+            "You can use this service for synchronous and asynchronous listener notifications."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.notification:disableListenerNotification"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:setPollingNotificationNodeConnection",
+      "folder": "ART",
+      "description": "WmART. Changes the connection node used by a specified polling notification.",
+      "inputs": [
+        {
+          "name": "notificationName",
+          "type": "String",
+          "description": "String Name of the polling notification for which you want to change the connection node.",
+          "optional": false
+        },
+        {
+          "name": "connectionAlias",
+          "type": "String",
+          "description": "String Name of the new connection node to use with the polling notification.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A71296__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "The polling notification must be in a disabled or suspended state before you call this service. This service returns an error if the polling notification is enabled.",
+            "If you use this service on a suspended polling notification, the service changes the state of the polling notification to disabled."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.notification:disablePollingNotification"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.notification:suspendPollingNotification",
+      "folder": "ART",
+      "description": "WmART. Suspends a specified polling notification.",
+      "inputs": [
+        {
+          "name": "notificationName",
+          "type": "String",
+          "description": "String The name of the polling notification you want to suspend. The service returns an error if you specify an invalid polling notification.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A78353__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If the requested transition is not valid (for example, trying to suspend a disabled polling notification or a polling notification that is already suspended), the service ignores the request.",
+            "After you use this service, you can use pub.art.notification:queryPollingNotificationState to verify pub.art.notification:suspendPollingNotification correctly changed the state of the polling notification to suspended."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.notification:queryPollingNotificationState",
+            "- pub.art.notification:resumePollingNotification"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.service:listAdapterServices",
+      "folder": "ART",
+      "description": "WmART. Lists adapter services associated with a specified adapter.",
+      "inputs": [
+        {
+          "name": "adapterTypeName",
+          "type": "String",
+          "description": "String The name of the adapter as registered with the WmART package.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "serviceDataList",
+          "type": "Document List",
+          "description": "Document List Information for each adapter service registered with the specified adapter.",
+          "optional": false
+        },
+        {
+          "name": "serviceNodeName",
+          "type": "String",
+          "description": "String The name of the adapter service.",
+          "optional": false
+        },
+        {
+          "name": "packageName",
+          "type": "String",
+          "description": "String The name of the package in which the adapter service resides.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-art-folder#A18784__title__1",
+      "additional_information": [
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art:listRegisteredAdapters"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.service:setAdapterServiceNodeConnection",
+      "folder": "ART",
+      "description": "WmART. Changes the connection node used by a specified adapter service.",
+      "inputs": [
+        {
+          "name": "serviceName",
+          "type": "String",
+          "description": "String Name of an existing adapter service for which you want to change the connection node.",
+          "optional": false
+        },
+        {
+          "name": "connectionAlias",
+          "type": "String",
+          "description": "String Name of the new connection node to use with the adapter service.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A64582__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "The new connection node must be enabled before you call this service."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.connection:enableConnection"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.transaction:commitTransaction",
+      "folder": "ART",
+      "description": "WmART. Commits an explicit transaction.",
+      "inputs": [
+        {
+          "name": "commitTransactionInput",
+          "type": "Document List",
+          "description": "Document List Information for each commit request.",
+          "optional": false
+        },
+        {
+          "name": "transactionName",
+          "type": "String",
+          "description": "String The name of an explicit transaction that you want to commit. The transactionName must have been previously used in a call to pub.art.transaction:startTransaction . This value must be mapped from the most recent pub.art.transaction:startTransaction that has not previously been committed or rolled back.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A63904__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service is available only if your adapter supports built-in transaction management services, which you can confirm by checking the user guide for the adapter.",
+            "This service must be used in conjunction with the pub.art.transaction:startTransaction service. If the transactionName parameter was not provided in a prior call to pub.art.transaction:startTransaction, a run-time error will be returned."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.transaction:startTransaction",
+            "- pub.art.transaction:rollbackTransaction"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.transaction:rollbackTransaction",
+      "folder": "ART",
+      "description": "WmART. Rolls back an explicit transaction.",
+      "inputs": [
+        {
+          "name": "rollbackTransactionInput",
+          "type": "Document List",
+          "description": "Document List Information for each rollback request.",
+          "optional": false
+        },
+        {
+          "name": "transactionName",
+          "type": "String",
+          "description": "String The name of an explicit transaction that you want to roll back. The transactionName must have been previously used in a call to pub.art.transaction:startTransaction . This value must be mapped from the most recent pub.art.transaction:startTransaction that has not previously been committed or rolled back.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A62447__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service is available only if your adapter supports built-in transaction management services, which you can confirm by checking the adapter's user guide.",
+            "This service must be used in conjunction with the pub.art.transaction:startTransaction service. If the given transactionName parameter was not provided in a prior call to pub.art.transaction:startTransaction, a run-time error will be returned."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.transaction:startTransaction",
+            "- pub.art.transaction:commitTransaction"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.transaction:setTransactionTimeout",
+      "folder": "ART",
+      "description": "WmART. Manually sets a transaction timeout interval for implicit and explicit transactions.",
+      "inputs": [
+        {
+          "name": "timeoutSeconds",
+          "type": "Integer",
+          "description": "Integer The number of seconds that the implicit or explicit transaction stays open before the transaction manager marks it for rollback.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-art-folder#A90444__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service is available only if your adapter supports built-in transaction management services, which you can confirm by checking the user guide for the adapter.",
+            "When you use this service, you are temporarily overriding the Integration Server transaction timeout interval.",
+            "You must call this service within a flow before the start of any implicit or explicit transactions. Implicit transactions start when you call an adapter service in a flow. Explicit transactions start when you call the pub.art.transaction:startTransaction service.",
+            "If the execution of a transaction takes longer than the transaction timeout interval, all transacted operations are rolled back.",
+            "This service only overrides the transaction timeout interval for the flow service in which you call it."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.transaction:startTransaction"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.art.transaction:startTransaction",
+      "folder": "ART",
+      "description": "WmART. Starts an explicit transaction.",
+      "inputs": [
+        {
+          "name": "startTransactionInput",
+          "type": "Document List",
+          "description": "Document List Information for each start transaction request.",
+          "optional": false
+        },
+        {
+          "name": "transactionName",
+          "type": "String",
+          "description": "String Optional. Specifies the name of the transaction to be started. If you leave this parameter blank, Integration Server will generate a name for you. In most implementations it is not necessary to provide your own transaction name.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "startTransactionOutput",
+          "type": "Document List",
+          "description": "Document List Information for each start transaction request.",
+          "optional": false
+        },
+        {
+          "name": "transactionName",
+          "type": "String",
+          "description": "String The name of the transaction the service just started.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-art-folder#A78958__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service is available only if your adapter supports built-in transaction management services, which you can confirm by checking the user guide for the adapter.",
+            "This service is intended for use with the pub.art.transaction:commitTransaction or pub.art.transaction:rollbackTransaction service. The transactionName value returned by a call to this service can be provided to pub.art.transaction:commitTransaction (to commit the transaction) or pub.art.transaction:rollbackTransaction (to roll back the transaction)."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.art.transaction:commitTransaction",
+            "- pub.art.transaction:rollbackTransaction"
+          ]
+        }
+      ]
+    }
+  ]
+}

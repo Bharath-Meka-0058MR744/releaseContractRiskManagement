@@ -1,0 +1,127 @@
+// Canonical example: HTTP GET → stream → parse JSON
+//
+// Demonstrates correct patterns for:
+//   1. pub.client:http with loadAs = "stream"
+//   2. mapTarget Object type for java.io.InputStream pipeline variables
+//   3. pub.io:streamToString + pub.io:close stream handling
+//   4. pub.json:jsonStringToDocument JSON parsing
+//   5. Bare variable names in IF conditions (not $() or ${})
+//   6. No }; after INVOKE block closures — INVOKE always closes with } only
+
+interface examples.flow;
+
+service httpGetAndParseJson (
+    input {
+        String requestUrl [required];
+        String apiKey [required];
+    }
+    output {
+        Document responseData;
+        String statusCode;
+        String errorMessage;
+    }
+) {
+    TRY {
+        // ── Step 1: HTTP GET ─────────────────────────────────────────────
+        // loadAs = "stream" → body/stream is java.io.InputStream
+        // mapTarget MUST declare it as Object — NOT String
+        INVOKE pub.client:http {
+            input {
+                mapSource {
+                    String requestUrl;
+                    String apiKey;
+                }
+                mapTarget {
+                    String url;
+                    String method;
+                    String loadAs;
+                }
+                copy requestUrl -> url;
+                set method = "GET";
+                set loadAs = "stream";
+                copy apiKey -> headers/X-API-Key;
+            }
+            output {
+                mapTarget {
+                    Object responseStream;   // java.io.InputStream → Object, NEVER String
+                    String statusCode;
+                }
+                copy body/stream -> responseStream;
+                copy status      -> statusCode;
+            }
+        }
+        // ↑ No }; here — INVOKE block closes with } only
+
+        // ── Step 2: Convert stream to String ────────────────────────────
+        // responseStream is Object (InputStream); inputStream expects Object
+        INVOKE pub.io:streamToString {
+            input {
+                mapSource {
+                    Object responseStream;
+                }
+                mapTarget {
+                    Object inputStream;
+                    String encoding;
+                }
+                copy responseStream -> inputStream;
+                set encoding = "UTF-8";
+            }
+            output {
+                mapSource { String string; }
+                mapTarget { String responseBody; }
+                copy string -> responseBody;
+            }
+        }
+
+        // ── Step 3: Close stream to release HTTP connection ──────────────
+        INVOKE pub.io:close {
+            input {
+                mapSource { Object responseStream; }
+                mapTarget { Object inputStream; }
+                copy responseStream -> inputStream;
+            }
+        }
+
+        // ── Step 4: Guard on HTTP status ─────────────────────────────────
+        // Use bare variable name in IF condition — NOT $(statusCode) or ${statusCode}
+        IF (statusCode == "404") {
+            MAP {
+                set errorMessage = "Resource not found";
+            };
+            EXIT {
+                signal: "FAILURE";
+                failureName: "ResourceNotFound";
+                failureMessage: "The requested resource was not found (HTTP 404)";
+            }
+        }
+
+        // ── Step 5: Parse JSON body ──────────────────────────────────────
+        INVOKE pub.json:jsonStringToDocument {
+            input {
+                mapSource { String responseBody; }
+                mapTarget { String jsonString; }
+                copy responseBody -> jsonString;
+            }
+            output {
+                mapSource {
+                    record document { allowUnspecifiedFields: true; };
+                }
+                mapTarget {
+                    record responseData { allowUnspecifiedFields: true; };
+                }
+                copy document -> responseData;
+            }
+        }
+    }
+    CATCH {
+        MAP {
+            mapSource { String `$error`; }
+            mapTarget {
+                String errorMessage;
+                String statusCode;
+            }
+            copy `$error` -> errorMessage;
+            set statusCode = "ERROR";
+        }
+    }
+}

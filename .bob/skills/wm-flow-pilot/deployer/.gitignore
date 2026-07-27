@@ -1,0 +1,9 @@
+# Ignore credentials file
+.deployment-credentials.conf
+
+# Ignore backup files
+backups/
+
+# Ignore log files
+deployment-logs/
+*.log

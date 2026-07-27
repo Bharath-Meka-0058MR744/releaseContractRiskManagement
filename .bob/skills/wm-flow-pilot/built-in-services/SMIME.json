@@ -1,0 +1,680 @@
+{
+  "folder": "SMIME",
+  "total_services": 10,
+  "services": [
+    {
+      "name": "pub.smime:createCertsOnlyData",
+      "folder": "SMIME",
+      "description": "WmPublic. Generates a PKCS #7 certs-only S/MIME entity from an array of certificates. This service can be used to develop mechanisms for transmitting certificates and certificate chains to other parties.",
+      "inputs": [
+        {
+          "name": "certificates",
+          "type": "byte[ ][ ]",
+          "description": "byte[ ][ ] The certificates that are to be encapsulated within the S/MIME entity. Each byte[ ] represents a single certificate.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SMimeEnvStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream S/MIME entity.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-smime-folder#Apub_smime_CreatCertsOnlyMessage__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "For general information about MIME messages and using the MIME services, see the MIME-S/MIME Developer’s Guide ."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.smime:createEncryptedData",
+      "folder": "SMIME",
+      "description": "WmPublic. Encrypts a MIME message.",
+      "inputs": [
+        {
+          "name": "envStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream MIME message that you want to encrypt (for example, the output produced by pub.mime:getEnvelopeStream ).",
+          "optional": false
+        },
+        {
+          "name": "recipientCerts",
+          "type": "byte[ ][ ]",
+          "description": "byte[ ][ ] The X.509 certificates of the recipients for whom this message will be encrypted. Each element in the list represents a certificate for a single recipient in the form of a byte[ ]. Note: When you have multiple recipients, createEncryptedData creates a single message that is encrypted for all recipients. It does not create a separate message for each recipient.",
+          "optional": false
+        },
+        {
+          "name": "encryptionAlg",
+          "type": "String",
+          "description": "String Optional. Code specifying the encryption algorithm to use. Must be TripleDES (default), DES , or RC2 . Note: If you have enabled the FIPS (Federal Information Processing Standards) mode , then Integration Server uses only TripleDES .",
+          "optional": false
+        },
+        {
+          "name": "keyLength",
+          "type": "String",
+          "description": "String Optional. Length of the encryption key for RC2 encryption. Must be 40 , 64 , or 128 (default). This parameter is ignored if encryptionAlg is not RC2.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SMimeEnvStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream The encrypted MIME message.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-smime-folder#Apub_smime_createEncryptedData__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "For general information about MIME messages and using the MIME services, see the MIME-S/MIME Developer’s Guide ."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.smime:createSignedData",
+            "- pub.smime:processEncryptedData",
+            "- pub.mime:getEnvelopeStream"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.smime:createSignedAndEncryptedData",
+      "folder": "SMIME",
+      "description": "WmPublic. Deprecated - Replaced by pub.smime.keystore:createSignedAndEncryptedData. Digitally signs a MIME message and then encrypts it.",
+      "inputs": [
+        {
+          "name": "envStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream The MIME message that you want to sign and encrypt (for example, the output produced by pub.mime:getEnvelopeStream ).",
+          "optional": false
+        },
+        {
+          "name": "privKey",
+          "type": "byte[ ]",
+          "description": "byte[ ] Private key of the party signing the message.",
+          "optional": false
+        },
+        {
+          "name": "certificates",
+          "type": "byte[ ] [ ]",
+          "description": "byte[ ] [ ] Optional. The certificate chain of the party signing the message, where each byte[ ] represents a single certificate in the chain. Certificates must appear in hierarchical order, starting with the signer's certificate in element 0. The following list shows how the elements of a complete chain would appear for a certificate that was issued through two intermediate CAs:",
+          "optional": false
+        },
+        {
+          "name": "signerCert",
+          "type": "byte[ ]",
+          "description": "byte[ ] Digital certificate of the party signing the message.",
+          "optional": false
+        },
+        {
+          "name": "explicit",
+          "type": "String",
+          "description": "String Optional. Flag indicating whether an implicit or explicit signature is to be generated. Set to: - true to generate an explicit (detached) signature. This is the default. - false to generate an implicit signature.",
+          "optional": false
+        },
+        {
+          "name": "recipientCerts",
+          "type": "byte[ ][ ]",
+          "description": "byte[ ][ ] X.509 certificates of the recipients for whom this message will be encrypted. Each element in the list contains the certificate for a single recipient in the form of a byte array.",
+          "optional": false
+        },
+        {
+          "name": "encryptionAlg",
+          "type": "String",
+          "description": "String Optional. Code specifying the encryption algorithm to use. Must be TripleDES (default), DES , or RC2 . Note: If you have enabled the FIPS (Federal Information Processing Standards) mode , then Integration Server uses only TripleDES .",
+          "optional": false
+        },
+        {
+          "name": "keyLength",
+          "type": "String",
+          "description": "String Optional. Length of the encryption key for RC2 encryption. Must be 40 , 64 , or 128 (default). This parameter is ignored if encryptionAlg is not RC2.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SMimeEnvStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream Signed and encrypted MIME message.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-smime-folder#Apub_smime_createSignedAndEncryptedData__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service is superseded by pub.smime.keystore:createSignedAndEncryptedData.",
+            "For general information about MIME messages and using the MIME services, see the MIME-S/MIME Developer’s Guide ."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.smime:createEncryptedData",
+            "- pub.smime:processEncryptedData",
+            "- pub.smime:createSignedData",
+            "- pub.smime:processSignedData",
+            "- pub.smime.keystore:createSignedData",
+            "- pub.mime:getEnvelopeStream"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.smime:createSignedData",
+      "folder": "SMIME",
+      "description": "WmPublic. Deprecated - Replaced by pub.smime.keystore:createSignedData. Digitally signs a MIME message.",
+      "inputs": [
+        {
+          "name": "envStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream MIME message that you want to sign (for example, the output produced by pub.mime:getEnvelopeStream ).",
+          "optional": false
+        },
+        {
+          "name": "privKey",
+          "type": "byte[]",
+          "description": "byte[] Private key of the party signing the message.",
+          "optional": false
+        },
+        {
+          "name": "certificates",
+          "type": "byte[ ][ ]",
+          "description": "byte[ ][ ] Optional. Certificate chain of the party that signed the message, where each byte[ ] represents a single certificate in the chain. Certificates must appear in hierarchical order, starting with the signer's certificate in element 0. The following shows how the elements of a complete chain would appear for a certificate that was issued through two intermediate CAs:",
+          "optional": false
+        },
+        {
+          "name": "signerCert",
+          "type": "byte[ ]",
+          "description": "byte[ ] Digital certificate of the party signing the message.",
+          "optional": false
+        },
+        {
+          "name": "explicit",
+          "type": "String",
+          "description": "String Optional. Flag indicating whether an implicit or explicit signature is generated. Set to: - true to generate an explicit (detached) signature. This is the default. - false to generate an implicit signature.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SMimeEnvStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream The signed MIME message.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-smime-folder#Apub_smime_createSignedData__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service is superseded by pub.smime.keystore:createSignedData.",
+            "For general information about MIME messages and using the MIME services, see the MIME-S/MIME Developer’s Guide ."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.smime:createEncryptedData",
+            "- pub.mime:getEnvelopeStream"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.smime:processCertsOnlyData",
+      "folder": "SMIME",
+      "description": "WmPublic. Extracts the certificates from a PKCS #7 certs-only S/MIME entity.",
+      "inputs": [
+        {
+          "name": "SMimeEnvStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream The certs-only S/MIME entity.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "certificates",
+          "type": "byte[ ][ ]",
+          "description": "byte[ ][ ] The extracted certificates. Each element in the list contains one of the extracted certificates represented as a byte[ ].",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-smime-folder#Apub_smime_getContentType__title__1"
+    },
+    {
+      "name": "pub.smime:processEncryptedData",
+      "folder": "SMIME",
+      "description": "WmPublic. Deprecated - Replaced by pub.smime.keystore:processEncryptedData. Decrypts an encrypted S/MIME message.",
+      "inputs": [
+        {
+          "name": "SMimeEnvStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream The encrypted S/MIME entity (for example, the output produced by pub.smime:createEncryptedData ).",
+          "optional": false
+        },
+        {
+          "name": "recipientCert",
+          "type": "byte[ ]",
+          "description": "byte[ ] Digital certificate of the party receiving the message.",
+          "optional": false
+        },
+        {
+          "name": "privKey",
+          "type": "byte[ ]",
+          "description": "byte[ ] Private key of the party receiving the message (that is, the party whose public key was used to encrypt the message).",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mimeData",
+          "type": "Document",
+          "description": "Document MIME object containing the decrypted MIME message.",
+          "optional": false
+        },
+        {
+          "name": "contentDigest",
+          "type": "String",
+          "description": "String Message digest of the encrypted content, base64-encoded. (Some sites return this digest to the sender to acknowledge their receipt of the message.)",
+          "optional": false
+        },
+        {
+          "name": "encrypted",
+          "type": "String",
+          "description": "String Conditional. Flag indicating whether the decrypted MIME entity is encrypted. A value of: - true indicates that the MIME entity is encrypted. - false indicates that the MIME entity is not encrypted.",
+          "optional": false
+        },
+        {
+          "name": "signed",
+          "type": "String",
+          "description": "String Conditional. Flag indicating whether the decrypted MIME entity is signed. A value of: - true indicates that the MIME entity is signed. - false indicates that the MIME entity is not signed.",
+          "optional": false
+        },
+        {
+          "name": "certsOnly",
+          "type": "String",
+          "description": "String Conditional. Flag indicating whether the decrypted MIME entity is a certs-only entity. A value of: - true indicates that the MIME entity is a certs-only entity. - false indicates that the MIME entity is not a certs-only entity.",
+          "optional": false
+        },
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream Conditional. The decrypted MIME entity.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-smime-folder#Apub_smime_processEncryptedData__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service is superseded by pub.smime.keystore:processEncryptedData.",
+            "If the decrypted message is signed or encrypted, mimeData will be empty, and the decrypted message will reside in stream. You can check the state of the signed and encrypted output variables to determine whether the decrypted message requires additional processing, and pass stream to the pub.smime:processSignedData or pub.smime:processEncryptedData service as necessary.",
+            "Important:",
+            "You can examine the contents of",
+            "mimeData",
+            "during testing and debugging. However, because the internal structure of",
+            "mimeData",
+            "is subject to change without notice,",
+            "do not",
+            "explicitly set or map data to/from these elements in your service. To manipulate or access the contents of",
+            "mimeData",
+            ", use",
+            "only",
+            "the MIME services that",
+            "Integration Server",
+            "provides."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.smime:processSignedData",
+            "- pub.smime:createEncryptedData"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.smime:processSignedData",
+      "folder": "SMIME",
+      "description": "WmPublic. Verifies the signature from a signed S/MIME entity and extracts the message from it.",
+      "inputs": [
+        {
+          "name": "SMimeEnvStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream Signed MIME entity (for example, the output produced by pub.smime:createSignedData ).",
+          "optional": false
+        },
+        {
+          "name": "signerCertChain",
+          "type": "byte[ ][ ]",
+          "description": "byte[ ][ ] Optional. Certificate chain of the party that signed the message, where each byte[ ] represents a single certificate in the chain. Certificates must appear in hierarchical order, starting with the signer's certificate in element 0. The following shows how the elements of a complete chain would appear for a certificate that was issued through two intermediate CAs:",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mimeData",
+          "type": "Document",
+          "description": "Document MIME object containing the extracted MIME entity.",
+          "optional": false
+        },
+        {
+          "name": "contentDigest",
+          "type": "String",
+          "description": "String Message digest (base64-encoded) that was recalculated by processSignedData .",
+          "optional": false
+        },
+        {
+          "name": "signerCert",
+          "type": "java.security.cert.X509Certificate",
+          "description": "java.security.cert.X509Certificate Signer's X.509 certificate.",
+          "optional": false
+        },
+        {
+          "name": "encrypted",
+          "type": "String",
+          "description": "String Conditional. Flag indicating whether the extracted MIME entity is encrypted. A value of: - true indicates that the MIME entity is encrypted. - false indicates that the MIME entity is not encrypted.",
+          "optional": false
+        },
+        {
+          "name": "signed",
+          "type": "String",
+          "description": "String Conditional. Flag indicating whether the extracted MIME entity is signed. A value of: - true indicates that the MIME entity is signed. - false indicates that the MIME entity is not signed.",
+          "optional": false
+        },
+        {
+          "name": "certsOnly",
+          "type": "String",
+          "description": "String Conditional. Flag indicating whether the extracted MIME entity is a certs-only entity. A value of: - true indicates that the MIME entity is a certs-only entity. - false indicates that the MIME entity is not a certs-only entity.",
+          "optional": false
+        },
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream Conditional. Extracted MIME entity.",
+          "optional": false
+        },
+        {
+          "name": "verify",
+          "type": "String",
+          "description": "String Flag indicating whether the signature was successfully processed. Success indicates that the signature was successfully verified with the supplied public key. A value of: - true indicates that signature processing was successful. - false indicates that signature processing failed. The signature could not be verified because an errorCode 1, 2, 3, or 4 occurred.",
+          "optional": false
+        },
+        {
+          "name": "trusted",
+          "type": "String",
+          "description": "String Flag indicating whether the signer certificate is trusted or not. A value of: - true indicates that the signer certificate is trusted. - false indicates that the signer certificate is not trusted.",
+          "optional": false
+        },
+        {
+          "name": "errorCode",
+          "type": "String",
+          "description": "String Conditional. Number indicating the kind of error that occurred while processing the signature. See errorMessage for possible values. If no error occurred, errorCode will not be returned.",
+          "optional": false
+        },
+        {
+          "name": "errorMessage",
+          "type": "String",
+          "description": "String Conditional. Textual error message indicating what kind of error occurred while processing the signature. Error codes and messages are as follows:",
+          "optional": false
+        },
+        {
+          "name": "errorCode",
+          "type": "",
+          "description": "errorMessage",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-smime-folder#Apub_smime_processSignedData__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If verify is false, the errorCode and errorMessage values will indicate the error that caused the failure. Note that errorCode values 5 through 7 do not represent signature-validation failures and, therefore, do not cause the verify flag to be set to false.",
+            "If the extracted entity is signed or encrypted, mimeData will be empty, and the extracted entity will reside in stream. You can check the state of the signed and encrypted output variables to determine whether the extracted entity requires additional processing, and pass stream to the pub.smime:processEncryptedData service as necessary.",
+            "Important:",
+            "You can examine the contents of",
+            "mimeData",
+            "during testing and debugging. However, because the internal structure of",
+            "mimeData",
+            "is subject to change without notice,",
+            "do not",
+            "explicitly set or map data to/from these elements in your service. To manipulate or access the contents of",
+            "mimeData",
+            ", use",
+            "only",
+            "the MIME services that",
+            "Integration Server",
+            "provides."
+          ]
+        },
+        {
+          "see_also": [
+            "See Also",
+            "- pub.smime:processEncryptedData",
+            "- pub.smime:createSignedData"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.smime.keystore:createSignedAndEncryptedData",
+      "folder": "SMIME",
+      "description": "WmPublic. Digitally signs and encrypts a MIME message.",
+      "inputs": [
+        {
+          "name": "envStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream The MIME message that you want to sign and encrypt (for example, the output produced by pub.mime:getEnvelopeStream ).",
+          "optional": false
+        },
+        {
+          "name": "keyStoreAlias",
+          "type": "String",
+          "description": "String Alias of the keystore containing the signing key.",
+          "optional": false
+        },
+        {
+          "name": "keyAlias",
+          "type": "String",
+          "description": "String Alias of the private key to be used for signing.",
+          "optional": false
+        },
+        {
+          "name": "explicit",
+          "type": "String",
+          "description": "String Optional. Flag indicating whether an implicit or explicit signature is to be generated. Set to: - True to generate an explicit (detached) signature. This is the default. - False to generate an implicit signature.",
+          "optional": false
+        },
+        {
+          "name": "recipientCerts",
+          "type": "Object List",
+          "description": "Object List A list of byte[ ] for the partner certificates for whom this message will be encrypted.",
+          "optional": false
+        },
+        {
+          "name": "encryptionAlg",
+          "type": "String",
+          "description": "String Optional. Code specifying the encryption algorithm to use. Must be TripleDES (default), DES, or RC2.",
+          "optional": false
+        },
+        {
+          "name": "keyLength",
+          "type": "String",
+          "description": "String Optional. Length of the encryption key for RC2 encryption. Must be 40, 64, or 128 (default). This parameter is ignored if encryptionAlg is not RC2.",
+          "optional": false
+        },
+        {
+          "name": "signingAlg",
+          "type": "String",
+          "description": "String Optional. The signing algorithm to use to sign the S/MIME messages. Set to: - SHA224 - SHA256 - SHA384 - SHA512 The default is SHA256 .",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SMimeEnvStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream Signed and encrypted data as a stream.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-smime-folder#A11884__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service supersedes pub.smime:createSignedAndEncryptedData",
+            "You must use this service when you want to create a message that is both signed and encrypted.",
+            "For information about using aliases for keystores, truststores, and private keys, see Creating a Keystore and Truststore."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.smime.keystore:createSignedData",
+      "folder": "SMIME",
+      "description": "WmPublic. Creates signed S/MIME data.",
+      "inputs": [
+        {
+          "name": "envStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream MIME message that you want to sign (for example, the output produced by pub.mime:getEnvelopeStream ).",
+          "optional": false
+        },
+        {
+          "name": "keyStoreAlias",
+          "type": "String",
+          "description": "String Alias of the keystore.",
+          "optional": false
+        },
+        {
+          "name": "keyAlias",
+          "type": "String",
+          "description": "String Alias of the private key of interest in the keystore.",
+          "optional": false
+        },
+        {
+          "name": "explicit",
+          "type": "String",
+          "description": "String Optional. Flag indicating whether an implicit or explicit signature is generated. Set to: - True to generate an explicit (detached) signature. This is the default. - False to generate an implicit signature.",
+          "optional": false
+        },
+        {
+          "name": "signingAlg",
+          "type": "String",
+          "description": "String Optional. The signing algorithm to use to sign the S/MIME messages. Set to: - SHA224 - SHA256 - SHA384 - SHA512 The default is SHA256 .",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SMimeEnvStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream The signed MIME stream.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-smime-folder#A28332__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service supersedes pub.smime:createSignedData.",
+            "For information about using aliases for keystores, truststores, and private keys, see Creating a Keystore and Truststore."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.smime.keystore:processEncryptedData",
+      "folder": "SMIME",
+      "description": "WmPublic. Decrypts an encrypted S/MIME message.",
+      "inputs": [
+        {
+          "name": "SMimeEnvStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream The encrypted S/MIME stream.",
+          "optional": false
+        },
+        {
+          "name": "keyStoreAlias",
+          "type": "String",
+          "description": "String Alias of the keystore containing the decryption key.",
+          "optional": false
+        },
+        {
+          "name": "keyAlias",
+          "type": "String",
+          "description": "String Alias of the key used for decryption.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mimeData",
+          "type": "Document",
+          "description": "Document The decrypted MIME message.",
+          "optional": false
+        },
+        {
+          "name": "contentDigest",
+          "type": "String",
+          "description": "String Message digest of the encrypted content, base64-encoded. (Some sites return this digest to the sender to acknowledge their receipt of the message.",
+          "optional": false
+        },
+        {
+          "name": "encrypted",
+          "type": "String",
+          "description": "String Flag indicating whether the MIME entity passed in to the service was encrypted. A value of: - True indicates that the MIME entity was encrypted. - False indicates that the MIME entity was not encrypted.",
+          "optional": false
+        },
+        {
+          "name": "signed",
+          "type": "String",
+          "description": "String Flag indicating whether the MIME entity passed in to the service was signed. A value of: - True indicates that the MIME entity is signed. - False indicates that the MIME entity is not signed.",
+          "optional": false
+        },
+        {
+          "name": "certsOnly",
+          "type": "String",
+          "description": "String Flag indicating whether the MIME entity passed in to the service contained only digital certificates. A value of: - True indicates that the MIME entity is a certs-only entity. - False indicates that the MIME entity is not a certs-only entity.",
+          "optional": false
+        },
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream The decrypted MIME entity.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-smime-folder#A38797__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service supersedes pub.smime:processEncryptedData.",
+            "For information about using aliases for keystores, truststores, and private keys, see Creating a Keystore and Truststore."
+          ]
+        }
+      ]
+    }
+  ]
+}

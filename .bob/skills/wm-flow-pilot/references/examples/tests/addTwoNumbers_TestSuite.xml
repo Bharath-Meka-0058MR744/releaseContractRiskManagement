@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<webMethodsTestSuite description="addTwoNumbers TestSuite" name="addTwoNumbersTestSuite">
+    <webMethodsTestCase description="Success Test: 5 + 3 = 8" name="success_test1">
+        <service folder="services" name="addTwoNumbers">
+            <input>
+                <file filename="success_test1-input.xml"/>
+            </input>
+            <expected>
+                <file filename="success_test1-result.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+    <webMethodsTestCase description="Error Test: Invalid alphabetic input" name="error_test1">
+        <service folder="services" name="addTwoNumbers">
+            <input>
+                <file filename="error_test1-input.xml"/>
+            </input>
+            <expected>
+                <file filename="error_test1-result.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+</webMethodsTestSuite>
+
+<!-- Made with Bob -->

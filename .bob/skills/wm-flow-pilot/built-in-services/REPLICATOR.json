@@ -1,0 +1,554 @@
+{
+  "folder": "REPLICATOR",
+  "total_services": 10,
+  "services": [
+    {
+      "name": "pub.replicator:addReleaseRegistryEntry",
+      "folder": "REPLICATOR",
+      "description": "WmPublic. Adds an entry to the IBM webMethods Integration Server's Package Release Registry.",
+      "inputs": [
+        {
+          "name": "package",
+          "type": "String",
+          "description": "String Name of the package. The service confirms that this package exists on the server before adding an entry to the Package Release Registry.",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "description": "String Name of the release. This name could be different from the name of the package.",
+          "optional": false
+        },
+        {
+          "name": "version",
+          "type": "String",
+          "description": "String Version number of the release, in the format #.# or #.#.# (for example, 1.2 or 1.2.1 ).",
+          "optional": false
+        },
+        {
+          "name": "build",
+          "type": "String",
+          "description": "String Build number of the release (for example, 12, 530 ).",
+          "optional": false
+        },
+        {
+          "name": "patchNums",
+          "type": "String",
+          "description": "String One or more comma-separated patch numbers included in this release.",
+          "optional": false
+        },
+        {
+          "name": "JVMVersion",
+          "type": "String",
+          "description": "String Minimum JVM version number that this release requires.",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "description": "String Brief description of this release. You may want to use this parameter to summarize the nature and purpose of the release.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "packages",
+          "type": "Document List",
+          "description": "Document List Entries in the server's Package Release Registry.",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "description": "String Name of the release.",
+          "optional": false
+        },
+        {
+          "name": "version",
+          "type": "String",
+          "description": "String Version number of the release, in the format #.# or #.#.# (for example, 1.2 or 1.2.1 ).",
+          "optional": false
+        },
+        {
+          "name": "build",
+          "type": "String",
+          "description": "String Conditional. Build number of the release (for example, 12, 530 ).",
+          "optional": false
+        },
+        {
+          "name": "patch_nums",
+          "type": "String",
+          "description": "String Conditional. Comma-separated list of patch numbers included in this release.",
+          "optional": false
+        },
+        {
+          "name": "time",
+          "type": "String",
+          "description": "String Time when the package was released.",
+          "optional": false
+        },
+        {
+          "name": "jvm_version",
+          "type": "String",
+          "description": "String Minimum JVM version number that the release requires.",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "description": "String Conditional. Brief description of this release.",
+          "optional": false
+        },
+        {
+          "name": "source_server_version",
+          "type": "String",
+          "description": "String Version number of Integration Server that released the package.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-replicator-folder#A16086__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Before using this service, use pub.replicator:packageCreation to create a package zip file in the server's outbound directory. When you use addReleaseRegistryEntry to add an entry to the Package Release Registry, the package name you specify in package should match the package name you specified in pub.replicator:packageCreation."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.replicator:deleteReleaseRegistryEntry",
+      "folder": "REPLICATOR",
+      "description": "WmPublic. Deletes an entry from the IBM webMethods Integration Server's Package Release Registry.",
+      "inputs": [
+        {
+          "name": "packageName",
+          "type": "String",
+          "description": "String Name of the release that you want to delete.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "packages",
+          "type": "Document List",
+          "description": "Document List Entries that remain in the server's Package Release Registry.",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "description": "String Name of the release.",
+          "optional": false
+        },
+        {
+          "name": "version",
+          "type": "String",
+          "description": "String Version number of the release, in the format #.# or #.#.# (for example, 1.2 or 1.2.1 ).",
+          "optional": false
+        },
+        {
+          "name": "build",
+          "type": "String",
+          "description": "String Conditional. Build number of the release (for example, 12 , 530 ).",
+          "optional": false
+        },
+        {
+          "name": "patch_nums",
+          "type": "String",
+          "description": "String Conditional. Comma-separated list of patch numbers included in this release.",
+          "optional": false
+        },
+        {
+          "name": "time",
+          "type": "String",
+          "description": "String Time when the package was released.",
+          "optional": false
+        },
+        {
+          "name": "jvm_version",
+          "type": "String",
+          "description": "String Minimum JVM version number that the release requires.",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "description": "String Conditional. Brief description of the release.",
+          "optional": false
+        },
+        {
+          "name": "source_server_version",
+          "type": "String",
+          "description": "String Version number of Integration Server that released the package.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-replicator-folder#Apub_replicator_delRelRegEntry__title__1"
+    },
+    {
+      "name": "pub.replicator:distributeViaFTP",
+      "folder": "REPLICATOR",
+      "description": "WmPublic. Allows a publisher to send a package to a subscriber via FTP or allows a subscriber to retrieve a package from a publisher via FTP.",
+      "inputs": [
+        {
+          "name": "packageName",
+          "type": "String",
+          "description": "String Name of the released package.",
+          "optional": false
+        },
+        {
+          "name": "action",
+          "type": "String",
+          "description": "String Flag that specifies whether you want to send (put) a package to another Integration Server or whether you want to retrieve (get) a package from another Integration Server . Set to: - get to retrieve a package from the publisher's server. This is the default. - put to send a package to a subscriber's server.",
+          "optional": false
+        },
+        {
+          "name": "serverhost",
+          "type": "String",
+          "description": "String Host name or IP address of the remote Integration Server .",
+          "optional": false
+        },
+        {
+          "name": "serverport",
+          "type": "String",
+          "description": "String Number of the FTP port on the remote Integration Server .",
+          "optional": false
+        },
+        {
+          "name": "username",
+          "type": "String",
+          "description": "String User name that your server will use to log on to the remote Integration Server .",
+          "optional": false
+        },
+        {
+          "name": "password",
+          "type": "String",
+          "description": "String Password that your server will use to log on to the remote Integration Server .",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-replicator-folder#Apub_replicator_distribViaFTP__title__1"
+    },
+    {
+      "name": "pub.replicator:distributeViaSvcPull",
+      "folder": "REPLICATOR",
+      "description": "WmPublic. Pulls a specified package release from a publisher's server.",
+      "inputs": [
+        {
+          "name": "packageName",
+          "type": "String",
+          "description": "String Name of the release.",
+          "optional": false
+        },
+        {
+          "name": "publisher",
+          "type": "String",
+          "description": "String Alias of the publisher's server.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-replicator-folder#Apub_replicator_distribViaSvcPull__title__1"
+    },
+    {
+      "name": "pub.replicator:distributeViaSvcPush",
+      "folder": "REPLICATOR",
+      "description": "WmPublic. Pushes a package from your server to a list of subscribers (other IBM webMethods Integration Servers).",
+      "inputs": [
+        {
+          "name": "packageName",
+          "type": "String",
+          "description": "String The name of the release.",
+          "optional": false
+        },
+        {
+          "name": "subscriber",
+          "type": "String List",
+          "description": "String List List of the subscriber's host names or IP addresses.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-replicator-folder#Apub_replicator_distribViaSvcPush__title__1"
+    },
+    {
+      "name": "pub.replicator:generateReplicationEvent",
+      "folder": "REPLICATOR",
+      "description": "WmPublic. Generates a replication event. You might invoke this service in conjunction with other services to make the package replication process generate an event. The replication event handler would listen for this event and perform some prescribed action that you have specified.",
+      "inputs": [
+        {
+          "name": "packageName",
+          "type": "String",
+          "description": "String Name of the package.",
+          "optional": false
+        },
+        {
+          "name": "action",
+          "type": "String",
+          "description": "String User-defined string that describes the replication event, such as “pulled” or “pushed.”",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-replicator-folder#Apub_replicator_generateReplicationEvent__title__1"
+    },
+    {
+      "name": "pub.replicator:getLocalReleasedList",
+      "folder": "REPLICATOR",
+      "description": "WmPublic. Returns all entries in your IBM webMethods Integration Server's Package Release Registry.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "packages",
+          "type": "Document List",
+          "description": "Document List Entries in the server's Package Release Registry.",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "description": "String Name of the release.",
+          "optional": false
+        },
+        {
+          "name": "version",
+          "type": "String",
+          "description": "String Version number of the release, in the format #.# or #.#.# (for example, 1.2 or 1.2.1 ).",
+          "optional": false
+        },
+        {
+          "name": "build",
+          "type": "String",
+          "description": "String Conditional. Build number of the release (for example, 12 , 530 ).",
+          "optional": false
+        },
+        {
+          "name": "patch_nums",
+          "type": "String",
+          "description": "String Conditional. Comma-separated list of the patch numbers included in this release.",
+          "optional": false
+        },
+        {
+          "name": "time",
+          "type": "String",
+          "description": "String Time when the package was released.",
+          "optional": false
+        },
+        {
+          "name": "jvm_version",
+          "type": "String",
+          "description": "String Minimum JVM version number that the release requires.",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "description": "String Conditional. Brief description of the release.",
+          "optional": false
+        },
+        {
+          "name": "source_server_version",
+          "type": "String",
+          "description": "String Version number of IBM webMethods Integration Server that released the package.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-replicator-folder#Apub_replicator_getLocalRelList__title__1"
+    },
+    {
+      "name": "pub.replicator:getRemoteReleasedList",
+      "folder": "REPLICATOR",
+      "description": "WmPublic. Queries the publisher for released packages. This service gets a list of released packages to which your server subscribes. You can use the list to find out if any new packages, or newer versions of existing packages, have been released.",
+      "inputs": [
+        {
+          "name": "publisher",
+          "type": "String",
+          "description": "String Alias of the publishing server.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "packages",
+          "type": "Document List",
+          "description": "Document List List of released packages on the publishing server to which you subscribe.",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "description": "String Name of the release.",
+          "optional": false
+        },
+        {
+          "name": "version",
+          "type": "String",
+          "description": "String Version number of the release, in the format #.# or #.#.# (for example, 1.2 or 1.2.1 ).",
+          "optional": false
+        },
+        {
+          "name": "build",
+          "type": "String",
+          "description": "String Conditional. Build number of the release (for example, 12 , 530 ).",
+          "optional": false
+        },
+        {
+          "name": "patch_nums",
+          "type": "String",
+          "description": "String Conditional. Comma-separated list of the patch numbers included in this release.",
+          "optional": false
+        },
+        {
+          "name": "time",
+          "type": "String",
+          "description": "String Time when the package was released.",
+          "optional": false
+        },
+        {
+          "name": "jvm_version",
+          "type": "String",
+          "description": "String Minimum JVM version number that the release requires.",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "description": "String Conditional. Brief description of the release.",
+          "optional": false
+        },
+        {
+          "name": "source_server_version",
+          "type": "String",
+          "description": "String Version number of IBM webMethods Integration Server that released the package.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-replicator-folder#Apub_replicator_getRemoteRelList__title__1"
+    },
+    {
+      "name": "pub.replicator:notifyPackageRelease",
+      "folder": "REPLICATOR",
+      "description": "WmPublic. Sends an e-mail message to subscribers who have said that they want to be notified when a new release becomes available.",
+      "inputs": [
+        {
+          "name": "packageName",
+          "type": "String",
+          "description": "String Name of the release.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-replicator-folder#Apub_replicator_notifyPkgRelease__title__1"
+    },
+    {
+      "name": "pub.replicator:packageCreation",
+      "folder": "REPLICATOR",
+      "description": "WmPublic. Creates a distribution file (a zip file) for the package.",
+      "inputs": [
+        {
+          "name": "package",
+          "type": "String",
+          "description": "String Name of the package.",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "description": "String Name of the release.",
+          "optional": false
+        },
+        {
+          "name": "version",
+          "type": "String",
+          "description": "String Version number of the release, in the format #.# or #.#.# (for example, 1.2 or 1.2.1 ).",
+          "optional": false
+        },
+        {
+          "name": "build",
+          "type": "String",
+          "description": "String Build number of the release (for example, 12 , 530 ).",
+          "optional": false
+        },
+        {
+          "name": "patchNums",
+          "type": "String",
+          "description": "String Comma-separated list of patch numbers included in the release.",
+          "optional": false
+        },
+        {
+          "name": "targetPkgVersion",
+          "type": "String",
+          "description": "String Version number of the target package. To prevent the installation program from overwriting an existing (higher) version of the package, this field is checked when the subscriber installs this package over an existing package.",
+          "optional": false
+        },
+        {
+          "name": "targetServerVersion",
+          "type": "String",
+          "description": "String Version number of the IBM webMethods Integration Server that this release requires.",
+          "optional": false
+        },
+        {
+          "name": "JVMVersion",
+          "type": "String",
+          "description": "String Minimum JVM version number that this release requires.",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "description": "String Brief description of this release. You might use this parameter to summarize the nature and purpose of the release.",
+          "optional": false
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "description": "String Flag indicating the type of release. Set to: - full to indicate a full package. This is the default. - partial to indicate a patch or an update for the package.",
+          "optional": false
+        },
+        {
+          "name": "filter",
+          "type": "String",
+          "description": "String Flag that specifies whether all files are to be included in the distribution file or only selected files. If only selected files are to be included, use this parameter in conjunction with fileList to specify which files to include. Set to: - includeall to include all the files in the distribution file. This is the default. - include to include selected files in the distribution file. - exclude to include all except selected files in the distribution file.",
+          "optional": false
+        },
+        {
+          "name": "fileList",
+          "type": "String List",
+          "description": "String List Names of files to include or exclude from the distribution file, depending on the value of filter .",
+          "optional": false
+        },
+        {
+          "name": "fileNamePattern",
+          "type": "String",
+          "description": "String Pattern string that specifies the names of files to be included in the distribution file. The asterisk ( * ) is the only wildcard character allowed in a pattern string. All other characters are treated literally (for example, *.java , *.dsp ).",
+          "optional": false
+        },
+        {
+          "name": "filesToDeleteList",
+          "type": "String List",
+          "description": "String List Optional. The names of files that will be deleted from the target package when the subscribing server installs the package created by this service.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "$result",
+          "type": "String",
+          "description": "String Conditional. If the distribution file is created successfully, this parameter contains the value OK . If the distribution file was not created successfully, this parameter is not present in the output signature and the service throws an exception.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-replicator-folder#Apub_replicator_packageCreation__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "After you use packageCreation to create the package, use pub.replicator:addReleaseRegistryEntry to add an entry to the Package Release Registry. The package name you specify in packageCreation should match the package name you specify in pub.replicator:addReleaseRegistryEntry."
+          ]
+        }
+      ]
+    }
+  ]
+}

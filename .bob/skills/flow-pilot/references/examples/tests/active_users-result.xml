@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<IDataXMLCoder version="1.0">
+  <record javaclass="com.wm.data.ISMemDataImpl">
+    <array name="users" type="record" depth="1">
+      <record javaclass="com.wm.data.ISMemDataImpl">
+        <value name="userId">1</value>
+        <value name="userName">Alice Smith</value>
+        <value name="email">alice@example.com</value>
+        <value name="status">active</value>
+      </record>
+      <record javaclass="com.wm.data.ISMemDataImpl">
+        <value name="userId">2</value>
+        <value name="userName">Bob Johnson</value>
+        <value name="email">bob@example.com</value>
+        <value name="status">active</value>
+      </record>
+    </array>
+  </record>
+</IDataXMLCoder>
+
+<!-- Made with Bob -->

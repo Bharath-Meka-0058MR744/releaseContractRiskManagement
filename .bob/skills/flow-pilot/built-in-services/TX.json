@@ -1,0 +1,76 @@
+{
+  "folder": "TX",
+  "total_services": 3,
+  "services": [
+    {
+      "name": "pub.tx:init",
+      "folder": "TX",
+      "description": "WmPublic. Starts processing inbound guaranteed delivery requests. These are guaranteed delivery transactions sent to Integration Server from client applications.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Operation",
+          "type": "String",
+          "description": "String A message indicating whether the service completed successfully. The service returns an exception if an error is encountered.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-tx-folder#Apub_tx_init__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If you shut down the guaranteed delivery capabilities of Integration Server to correct a configuration problem or to make an administrative change, use this service to reinitialize guaranteed delivery.",
+            "You can also use this service to reinitialize guaranteed delivery if it becomes disabled due to an error (for example, because of a disk full condition or if the job store database becomes inaccessible). Reinitialize guaranteed delivery after you correct the problem."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.tx:shutdown",
+      "folder": "TX",
+      "description": "WmPublic. Stops processing inbound guaranteed delivery requests. These are guaranteed delivery transactions sent to Integration Server from client applications.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Operation",
+          "type": "String",
+          "description": "String A message indicating whether the service completed successfully. The service returns an exception if an error is encountered.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-tx-folder#Apub_tx_shutdown__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "You might want to shut down guaranteed delivery to perform some administration functions, such as correcting configuration errors or starting a new audit-trail log. (To start a new audit-trail log, move or rename the existing log; the server automatically starts a new log if one does not already exist.)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.tx:resetOutbound",
+      "folder": "TX",
+      "description": "WmPublic. Reinitializes the processing of outbound guaranteed delivery requests. Outbound guaranteed delivery requests are those sent to another Integration Server.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Operation",
+          "type": "String",
+          "description": "String A message indicating whether the service completed successfully. The service returns an exception if an error is encountered.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-tx-folder#Apub_tx_resetOutbound__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If guaranteed delivery capabilities for outbound transactions become disabled due to an error (for example, if the server encounters a disk full condition or if the job store database becomes inaccessible), use this service to reinitialize guaranteed delivery after you correct the problem. If you invoke this service while outbound guaranteed delivery is functioning normally, the service will throw an exception and outbound guaranteed delivery will not be reinitialized."
+          ]
+        }
+      ]
+    }
+  ]
+}

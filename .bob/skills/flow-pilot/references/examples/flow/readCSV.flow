@@ -1,0 +1,349 @@
+interface test
+service readCSV (
+    input {
+        String googleSheetUrl;
+        String skipHeader;
+        String userId;
+        String password;
+    }
+    output {
+        recordList sheetData {
+            String[] rowData;
+        };
+        String success;
+        String errorMessage;
+        String Untitled;
+    }
+)
+properties {
+    favorite: false;
+    deprecated: false;
+    visible: private;
+    reuse: private;
+    stateless: true;
+    cacheResults: false;
+    cacheExpire: 15;
+    prefetch: false;
+    prefetchActivation: 1;
+    pipelineDebug: None;
+    allowedHttpMethods: [TRACE, HEAD, DELETE, POST, GET, OPTIONS, PUT, PATCH];
+    maxRetryAttempts: 0;
+    retryInterval: 0;
+    enableAuditing: never;
+    logOn: Error only;
+    includePipeline: never;
+    circuitBreakerEnabled: false;
+    failureEvent: Exception only;
+    timeoutPeriod: 60;
+    cancelThreadOnTimeout: false;
+    failureThreshold: 5;
+    failurePeriod: 60;
+    circuitOpenAction: Throw exception;
+    circuitResetPeriod: 300;
+    concurrencyEnabled: false;
+    maxConcurrentRequests: 20;
+    validateInput: false;
+    validateOutput: false;
+}
+{
+    MAP {
+        mapTarget {
+            String success;
+            String errorMessage;
+        }
+        set `success` = "true";
+        set `errorMessage` = "";
+    }
+    TRY {
+        MAP {
+            mapTarget {
+                String csvUrl;
+            }
+            copy `googleSheetUrl` -> `csvUrl`;
+        }
+        INVOKE pub.client:http {
+            validateInput: false
+            validateOutput: false
+            input {
+                mapTarget {
+                    String url;
+                    String method;
+                    String loadAs;
+                    record auth {
+                        required: false;
+                        allowUnspecifiedFields: true;
+                    } {
+                        String type {
+                            required: false;
+                        };
+                        String user {
+                            required: false;
+                        };
+                        String pass {
+                            required: false;
+                        };
+                        String delegation {
+                            required: false;
+                        };
+                        String token {
+                            required: false;
+                        };
+                        record kerberos {
+                            required: false;
+                            allowUnspecifiedFields: true;
+                        };
+                    };
+                }
+                copy `csvUrl` -> `url`;
+                set `method` = "get";
+                set `loadAs` = "bytes";
+                copy `userId` -> `auth`/`user`;
+                copy `password` -> `auth`/`pass`;
+            }
+            output {
+                mapTarget {
+                    Object responseBytes;
+                    String httpStatus;
+                    String statusMessage;
+                }
+                copy `body`/`bytes` -> `responseBytes`;
+                copy `header`/`status` -> `httpStatus`;
+                copy `header`/`statusMessage` -> `statusMessage`;
+            }
+        }
+        MAP {
+            drop `url`;
+            drop `method`;
+            drop `loadAs`;
+            drop `auth`;
+            drop `userId`;
+            drop `password`;
+        }
+        IF (httpStatus!="200") {
+            MAP {
+                mapTarget {
+                    String success;
+                    String errorMessage;
+                }
+                set `success` = "false";
+                set (variable) `errorMessage` = "HTTP request failed with status %httpStatus%: %statusMessage%";
+            }
+            EXIT {
+                exitFrom: "$flow"
+                signal: "FAILURE"
+            }
+        }
+        MAP {
+            drop `httpStatus`;
+            drop `statusMessage`;
+        }
+        INVOKE pub.string:bytesToString {
+            validateInput: false
+            validateOutput: false
+            input {
+                mapTarget {
+                    Object bytes;
+                }
+                copy `responseBytes` -> `bytes`;
+            }
+            output {
+                mapTarget {
+                    String csvData;
+                }
+                copy `string` -> `csvData`;
+            }
+        }
+        MAP {
+            drop `responseBytes`;
+            drop `bytes`;
+            drop `string`;
+        }
+        INVOKE pub.string:tokenize {
+            validateInput: false
+            validateOutput: false
+            input {
+                mapTarget {
+                    String inString;
+                    String delim;
+                    String useRegex;
+                }
+                copy `csvData` -> `inString`;
+                set `delim` = "\n";
+                set `useRegex` = "true";
+            }
+            output {
+                mapTarget {
+                    String[] csvLines;
+                }
+                copy `valueList` -> `csvLines`;
+            }
+        }
+        MAP {
+            drop `csvData`;
+            drop `inString`;
+            drop `delim`;
+            drop `useRegex`;
+            drop `valueList`;
+        }
+        MAP {
+            mapTarget {
+                String lineCounter;
+            }
+            set `lineCounter` = "0";
+        }
+        LOOP {
+            inputArray: "/csvLines"
+            maxThreads: "1"
+            parallelErrorHandling: "reportError"
+            INVOKE pub.math:addInts {
+                validateInput: false
+                validateOutput: false
+                input {
+                    mapTarget {
+                        String num1;
+                        String num2;
+                    }
+                    copy `lineCounter` -> `num1`;
+                    set `num2` = "1";
+                }
+                output {
+                    mapTarget {
+                        String lineCounter;
+                    }
+                    copy `value` -> `lineCounter`;
+                }
+            }
+            MAP {
+                drop `num1`;
+                drop `num2`;
+                drop `value`;
+            }
+            MAP {
+                mapTarget {
+                    String shouldProcess;
+                }
+                set `shouldProcess` = "true";
+            }
+            IF (skipHeader=="true") {
+                IF (lineCounter=="1") {
+                    MAP {
+                        mapTarget {
+                            String shouldProcess;
+                        }
+                        set `shouldProcess` = "false";
+                    }
+                }
+            }
+            IF (shouldProcess=="true") {
+                INVOKE pub.string:tokenize {
+                    validateInput: false
+                    validateOutput: false
+                    input {
+                        mapTarget {
+                            String inString;
+                            String delim;
+                            String useRegex;
+                        }
+                        copy `csvLines` -> `inString`;
+                        set `delim` = ",";
+                        set `useRegex` = "false";
+                    }
+                    output {
+                        mapTarget {
+                            String[] rowData;
+                        }
+                        copy `valueList` -> `rowData`;
+                    }
+                }
+                MAP {
+                    drop `inString`;
+                    drop `delim`;
+                    drop `useRegex`;
+                    drop `valueList`;
+                }
+                INVOKE pub.list:appendToDocumentList {
+                    validateInput: false
+                    validateOutput: false
+                    input {
+                        mapTarget {
+                            recordList toList {
+                                required: false;
+                                allowUnspecifiedFields: true;
+                            };
+                            record fromItem {
+                                required: false;
+                                allowUnspecifiedFields: true;
+                            } {
+                                String rowData;
+                            };
+                        }
+                        copy `sheetData` -> `toList`;
+                        copy `rowData` -> `fromItem`/`rowData`;
+                    }
+                    output {
+                        mapTarget {
+                            recordList sheetData {
+                                allowUnspecifiedFields: true;
+                            };
+                        }
+                        copy `toList` -> `sheetData`;
+                        drop `fromItem`;
+                    }
+                }
+                MAP {
+                    drop `rowData`;
+                }
+            }
+            MAP {
+                drop `shouldProcess`;
+            }
+        }
+        MAP {
+            drop `csvLines`;
+            drop `lineCounter`;
+        }
+        MAP {
+            drop `csvUrl`;
+        }
+    } CATCH {
+        MAP {
+            mapTarget {
+                String success;
+            }
+            set `success` = "false";
+        }
+        MAP {
+            drop `lastError`;
+        }
+    }
+    MAP {
+        drop `googleSheetUrl`;
+        drop `skipHeader`;
+        drop `userId`;
+        drop `password`;
+        drop `auth`;
+        drop `success`;
+        drop `errorMessage`;
+        drop `csvUrl`;
+        drop `responseBytes`;
+        drop `httpStatus`;
+        drop `statusMessage`;
+        drop `csvData`;
+        drop `csvLines`;
+        drop `lineCounter`;
+        drop `shouldProcess`;
+        drop `rowData`;
+        drop `toList`;
+        drop `fromItem`;
+        drop `inString`;
+        drop `delim`;
+        drop `useRegex`;
+        drop `valueList`;
+        drop `num1`;
+        drop `num2`;
+        drop `value`;
+        drop `body`;
+        drop `header`;
+        drop `lastError`;
+    }
+}

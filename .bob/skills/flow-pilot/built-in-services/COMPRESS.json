@@ -1,0 +1,134 @@
+{
+  "folder": "COMPRESS",
+  "total_services": 2,
+  "services": [
+    {
+      "name": "pub.compress:compressData",
+      "folder": "COMPRESS",
+      "description": "WmPublic. Compresses the data before sending the HTTP request using any of the specified compression schemes.",
+      "inputs": [
+        {
+          "name": "data",
+          "type": "Document",
+          "description": "Document . Data that you want the pub.compress:compressData service to compress. Specify data using one of the following keys. Important: When you use more than one key, string is appended first, bytes is appended second, and stream is appended last and Integration Server uses the first key that it encounters.",
+          "optional": false
+        },
+        {
+          "name": "string",
+          "type": "String",
+          "description": "String . Optional. Text that you want the pub.compress:compressData service to compress.",
+          "optional": false
+        },
+        {
+          "name": "bytes",
+          "type": "byte[ ]",
+          "description": "byte[ ] . Optional. Data that you want the pub.compress:compressData service to compress.",
+          "optional": false
+        },
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream . Optional. Data that you want the pub.compress:compressData service to compress.",
+          "optional": false
+        },
+        {
+          "name": "compressionScheme",
+          "type": "String",
+          "description": "String . The compression method you want the pub.compress:compressData service to apply to compress the data. The supported compression schemes are gzip and deflate .",
+          "optional": false
+        },
+        {
+          "name": "loadAs",
+          "type": "String",
+          "description": "String . Form in which you want the pub.compress:compressData service to store the output data. Set to: - bytes to store the data as a byte[ ]. - stream to store the data as a java.io.InputStream.",
+          "optional": false
+        },
+        {
+          "name": "encoding",
+          "type": "String",
+          "description": "String Optional. Name of a registered, IANA character set that specifies the encoding to use when converting the String to an array of bytes (for example: ISO-8859-1 ).",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "compressedData",
+          "type": "Document",
+          "description": "Document . Compressed data after applying the compression scheme.",
+          "optional": false
+        },
+        {
+          "name": "bytes",
+          "type": "byte[ ]",
+          "description": "byte[ ] . Conditional. Compressed data represented as a byte[ ]. bytes is returned only when the loadAs input parameter is set to bytes .",
+          "optional": false
+        },
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream . Conditional. Compressed data represented as an InputStream. stream is returned only when the loadAs input parameter is set to stream .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-compress-folder#Apub_client_http__title__1"
+    },
+    {
+      "name": "pub.compress:decompressData",
+      "folder": "COMPRESS",
+      "description": "WmPublic. Decompresses the data based on the response header of the HTTP response.",
+      "inputs": [
+        {
+          "name": "data",
+          "type": "Document",
+          "description": "Document . Data that you want the pub.compress:decompressData service to decompress. Specify data using one of the following keys.",
+          "optional": false
+        },
+        {
+          "name": "bytes",
+          "type": "byte[ ]",
+          "description": "byte[ ] . Optional. Data that you want the pub.compress:decompressData service to decompress.",
+          "optional": false
+        },
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream . Optional. Data that you want the pub.compress:decompressData service to decompress.",
+          "optional": false
+        },
+        {
+          "name": "compressionScheme",
+          "type": "String",
+          "description": "String . The compression scheme you want the pub.compress:decompressData service to apply to decompress the data. The supported compression schemes are gzip and deflate .",
+          "optional": false
+        },
+        {
+          "name": "loadAs",
+          "type": "String",
+          "description": "String . Form in which you want the pub.compress:decompressData service to store the returned document. Set to: - bytes to return the data as a byte[ ]. - stream to return the data as a java.io.InputStream.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "decompressedData",
+          "type": "Document",
+          "description": "Document . Decompressed data after applying the compression algorithm.",
+          "optional": false
+        },
+        {
+          "name": "bytes",
+          "type": "byte[ ]",
+          "description": "byte[ ] . Conditional. Decompressed data represented as a byte[ ]. bytes is returned only when the loadAs input parameter is set to bytes .",
+          "optional": false
+        },
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream . Conditional. The decompressed data represented as an InputStream. stream is returned only when the loadAs input parameter is set to stream .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-compress-folder#reference_62637E63EEDE44CBBD3E3AEAC99F057D__title__1"
+    }
+  ]
+}

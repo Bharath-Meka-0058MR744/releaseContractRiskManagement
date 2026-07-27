@@ -1,0 +1,668 @@
+{
+  "folder": "DATE",
+  "total_services": 13,
+  "services": [
+    {
+      "name": "pub.date:calculateDateDifference",
+      "folder": "DATE",
+      "description": "WmPublic. Calculates the difference between two dates and returns the result as seconds, minutes, hours, and days.",
+      "inputs": [
+        {
+          "name": "startDate",
+          "type": "String",
+          "description": "String Starting date and time.",
+          "optional": false
+        },
+        {
+          "name": "endDate",
+          "type": "String",
+          "description": "String Ending date and time.",
+          "optional": false
+        },
+        {
+          "name": "startDatePattern",
+          "type": "String",
+          "description": "String Format in which the startDate parameter is to be specified (for example, yyyyMMdd HH:mm:ss.SSS). For pattern-string notation, see Pattern String Symbols .",
+          "optional": false
+        },
+        {
+          "name": "endDatePattern",
+          "type": "String",
+          "description": "String Format in which the endDate parameter is to be specified (for example, yyyyMMdd HH:mm:ss.SSS). For pattern-string notation, see Pattern String Symbols .",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dateDifferenceSeconds",
+          "type": "String",
+          "description": "String The difference between the startingDateTime and endingDateTime , truncated to the nearest whole number of seconds.",
+          "optional": false
+        },
+        {
+          "name": "dateDifferenceMinutes",
+          "type": "String",
+          "description": "String The difference between the startingDateTime and endingDateTime , truncated to the nearest whole number of minutes.",
+          "optional": false
+        },
+        {
+          "name": "dateDifferenceHours",
+          "type": "String",
+          "description": "String The difference between the startingDateTime and endingDateTime , truncated to the nearest whole number of hours.",
+          "optional": false
+        },
+        {
+          "name": "dateDifferenceDays",
+          "type": "String",
+          "description": "String The difference between the startingDateTime and endingDateTime , truncated to the nearest whole number of days.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-date-folder#A23488__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Each output value represents the same date difference, but in a different scale. Do not add these values together. Make sure your subsequent flow steps use the correct output, depending on the scale required."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.date:compareDates",
+      "folder": "DATE",
+      "description": "WmPublic. Compares two dates and returns the result as an integer.",
+      "inputs": [
+        {
+          "name": "startDate",
+          "type": "String",
+          "description": "String Starting date to compare against endDate .",
+          "optional": false
+        },
+        {
+          "name": "endDate",
+          "type": "String",
+          "description": "String Ending date to compare against startDate .",
+          "optional": false
+        },
+        {
+          "name": "startDatePattern",
+          "type": "String",
+          "description": "String Format in which the startDate parameter is specified (for example, yyyyMMdd HH:mm:ss.SSS). For pattern-string notation, see Pattern String Symbols .",
+          "optional": false
+        },
+        {
+          "name": "endDatePattern",
+          "type": "String",
+          "description": "String Format in which the endDate parameter is specified (for example, yyyyMMdd HH:mm:ss.SSS). For pattern-string notation, see Pattern String Symbols .",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "String",
+          "description": "String Checks whether startDate is before, the same, or after endDate . A value of +1 indicates that The startDate is after the endDate. A value of 0 indicates that The startDate is the same as the endDate. A value of -1 indicates that The startDate is before the endDate.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-date-folder#reference_CF32164054094AF0AD20D474818B9F63__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If the formats specified in the startDatePattern and endDatePattern parameters are different, Integration Server takes the units that are not specified in the starDate and endDate values as 0.",
+            "That is, if the startDatePattern is yyyyMMdd HH:mm and the startDate is 20151030 11:11 and if the endDatePattern is yyyyMMdd HH:mm:ss.SSSand the endDate is 20151030 11:11:55:111, then the pub.date:compareDates service considers start date to be before the end date and will return the result as -1.",
+            "To calculate the difference between two dates, use the pub.date:calculateDateDifference service."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.date:currentNanoTime",
+      "folder": "DATE",
+      "description": "WmPublic. Returns the current time returned by the most precise system timer, in nanoseconds.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "nanoTime",
+          "type": "java.lang.Long",
+          "description": "java.lang.Long Current time returned by the most precise system timer, in nanoseconds.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-date-folder#A81481__title__1"
+    },
+    {
+      "name": "pub.date:dateBuild",
+      "folder": "DATE",
+      "description": "WmPublic. Deprecated - Replaced by pub.datetime:build. Builds a date String using the specified pattern and date elements.",
+      "inputs": [
+        {
+          "name": "pattern",
+          "type": "String",
+          "description": "String Pattern representing the format in which you want the date returned. For pattern-string notation, see Pattern String Symbols . If you do not specify pattern , dateBuild returns null. If pattern contains a time zone and timezone is not specified, the default time zone of IBM webMethods Integration Server is used.",
+          "optional": false
+        },
+        {
+          "name": "year",
+          "type": "String",
+          "description": "String Optional. The year expressed in yyyy or yy format (for example, 01 or 2001 ). If you do not specify year or you specify an invalid value, dateBuild uses the current year.",
+          "optional": false
+        },
+        {
+          "name": "month",
+          "type": "String",
+          "description": "String Optional. The month expressed as a number (for example, 1 for January, 2 for February). If you do not specify month or you specify an invalid value, dateBuild uses the current month.",
+          "optional": false
+        },
+        {
+          "name": "dayofmonth",
+          "type": "String",
+          "description": "String Optional. The day of the month expressed as a number (for example, 1 for the first day of the month, 2 for the second day of the month). If you do not specify dayofmonth or you specify an invalid value, dateBuild uses the current day.",
+          "optional": false
+        },
+        {
+          "name": "timezone",
+          "type": "String",
+          "description": "String Optional. Time zone in which you want the output date and time expressed. Specify a time zone code as shown in Time Zones (for example, EST for Eastern Standard Time). If you do not specify timezone, the value of the server's \"user timezone\" property is used. If this property has not been set, GMT is used.",
+          "optional": false
+        },
+        {
+          "name": "locale",
+          "type": "String",
+          "description": "String Optional. Locale in which the date is to be expressed. For example, if locale is en (for English), the pattern EEE d MMM yyyy will produce Friday 23 August 2002 , and the locale of fr (for French) will produce vendredi 23 août 2002 . If locale is not specified, Integration Serveruses the value of the watt.server.session.locale.ignore server configuration parameter to determine whether the locale is obtained from the session used by the client that invoked the service or if the locale is the locale of Integration Server.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String The date specified by year , month , and dayofmonth , in the format of pattern .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-date-folder#A007__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "The pub.date:dateBuild service creates a date String by using the supplied year, month, and dayofmonth to first create a local java.util.Date object. The local java.util.Date object uses the timezone of the machine running Integration Server. The pub.date:dateBuild service then applies the offset between the local timezone and the specified timezone. Finally, the service uses pattern to convert the java.util.Date object to the String returned in value. Due to the way in which the pub.date:dateBuild service works, if you run the pub.date:dateBuild service with the same set of inputs on two different machines, each located in a different timezone, you will get different results."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.date:dateTimeBuild",
+      "folder": "DATE",
+      "description": "WmPublic. Deprecated - Replaced by pub.datetime:build. Builds a date/time string using the specified pattern and date/time elements.",
+      "inputs": [
+        {
+          "name": "pattern",
+          "type": "String",
+          "description": "String Pattern representing the format in which you want the time returned. For pattern-string notation, see Pattern String Symbols . If you do not specify pattern , dateTimeBuild returns null. If pattern contains a time zone and the timezone parameter is not set, the time zone of Integration Server is used.",
+          "optional": false
+        },
+        {
+          "name": "year",
+          "type": "String",
+          "description": "String Optional. The year expressed in yyyy or yy format (for example, 01 or 2001 ). If you do not specify year or you specify an invalid value, dateTimeBuild uses the current year.",
+          "optional": false
+        },
+        {
+          "name": "month",
+          "type": "String",
+          "description": "String Optional. The month expressed as a number (for example, 1 for January, 2 for February). If you do not specify month or you specify an invalid value, dateTimeBuild uses the current month.",
+          "optional": false
+        },
+        {
+          "name": "dayofmonth",
+          "type": "String",
+          "description": "String Optional. The day of the month expressed as a number (for example, 1 for the first day of the month, 2 for the second day of the month). If you do not specify dayofmonth or you specify an invalid value, dateTimeBuild uses the current day.",
+          "optional": false
+        },
+        {
+          "name": "hour",
+          "type": "String",
+          "description": "String Optional. The hour expressed as a number based on a 24-hour clock. For example, specify 0 for midnight, 2 for 2:00 A.M., and 14 for 2:00 P.M. If you do not specify hour or you specify an invalid value, dateTimeBuild uses 0 as the hour value.",
+          "optional": false
+        },
+        {
+          "name": "minute",
+          "type": "String",
+          "description": "String Optional. Minutes expressed as a number. If you do not specify minute or you specify an invalid value, dateTimeBuild uses 0 as the minute value.",
+          "optional": false
+        },
+        {
+          "name": "second",
+          "type": "String",
+          "description": "String Optional. Seconds expressed as a number. If you do not specify second or you specify an invalid value, dateTimeBuild uses 0 as the second value.",
+          "optional": false
+        },
+        {
+          "name": "millis",
+          "type": "String",
+          "description": "String Optional. Milliseconds expressed as a number. If you do not specify millis or you specify an invalid value, dateTimeBuild uses 0 as the millis value.",
+          "optional": false
+        },
+        {
+          "name": "timezone",
+          "type": "String",
+          "description": "String Optional. Time zone in which you want the output date and time expressed. Specify a time zone code as shown in Time Zones (for example, EST for Eastern Standard Time). If you do not specify timezone, the value of the server's \"user timezone\" property is used. If this property has not been set, GMT is used.",
+          "optional": false
+        },
+        {
+          "name": "locale",
+          "type": "String",
+          "description": "String Optional. Locale in which the date is to be expressed. For example, if locale is en (for English), the pattern EEE d MMM yyyy will produce Friday 23 August 2002 , and the locale of fr (for French) will produce vendredi 23 août 2002 . If locale is not specified, Integration Server uses the value of the watt.server.session.locale.ignore server configuration parameter to determine whether the locale is obtained from the session used by the client that invoked the service or if the locale is the locale of Integration Server.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String Date and time in format of pattern .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-date-folder#APub_date_dateTimeBuild__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "The pub.date:dateTimeBuild service creates a date String by using the supplied year, month, dayofmonth, hour, minute, second, and millis to first create a local java.util.Date object. The local java.util.Date object uses the timezone of the machine running Integration Server. The pub.date:dateTimeBuild service then applies the offset between the local timezone and the specified timezone. Finally, the service uses pattern to convert the java.util.Date object to the String returned in value. Due to the way in which the pub.date:dateTimeBuild service works, if you run the pub.date:dateTimeBuild service with the same set of inputs on two different machines, each located in a different timezone, you will get different results."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.date:dateTimeFormat",
+      "folder": "DATE",
+      "description": "WmPublic. Converts date/time (represented as a String) string from one format to another.",
+      "inputs": [
+        {
+          "name": "inString",
+          "type": "String",
+          "description": "String Date/time that you want to convert. Important: If inString contains a character in the last position, that character is interpreted as 0. This can result in an inaccurate date. For information about invalid dates, see Notes on Invalid Dates .",
+          "optional": false
+        },
+        {
+          "name": "currentPattern",
+          "type": "String",
+          "description": "String Pattern string that describes the format of inString . For pattern-string notation, see Pattern String Symbols .",
+          "optional": false
+        },
+        {
+          "name": "newPattern",
+          "type": "String",
+          "description": "String Pattern string that describes the format in which you want inString returned. For pattern-string syntax, see Pattern String Symbols .",
+          "optional": false
+        },
+        {
+          "name": "locale",
+          "type": "String",
+          "description": "String Optional. Specifies the language and regional format of the input date string. For example, if the locale is en (for English), and the pattern is EEE d MMM yyyy , the input string should be Friday 23 August 2002 . If the locale is fr (for French), the input string should be vendredi 23 août 2002 . If the selected locale does not match the language of the input string, the service fails with a Failed to parse error. If locale is not specified, Integration Server uses the value of the watt.server.session.locale.ignore server configuration parameter to determine whether the locale is obtained from the session used by the client that invoked the service or if the locale is the locale of Integration Server.",
+          "optional": false
+        },
+        {
+          "name": "lenient",
+          "type": "String",
+          "description": "String Optional. A flag indicating whether Integration Server throws an exception if the inString value does not adhere to the format specified in currentPattern parameter. Set to: - true to perform a lenient check. This is the default. In a lenient check, if the format of the date specified in the inString parameter does not match the format specified in the currentPattern parameter, Integration Server interprets and returns the date in the format specified in the currentPattern parameter. If the interpretation is incorrect, the service will return an invalid date. - false to perform a strict check. In a strict check, the Integration Server throws an exception if the format of the date specified in the inString parameter does not match the format specified in the currentPattern parameter.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String The date/time given by inString , in the format of newPattern .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-date-folder#Apub_date_dateTimeFormat__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "As described in Notes on Invalid Dates, if the pattern yy is used for the year, dateTimeFormat uses a 50-year moving window to interpret the value of the year. If you need to change this behavior so that the year is interpreted as 80 years before or 20 years after the current date (as described in the Java class java.text.SimpleDateFormat), set the server configuration parameter watt.server.pubDateTimeFormat.javaSlidingWindow to true. For information about setting configuration parameters, see IBM webMethods Integration Server Administrator’s Guide .",
+            "By default, the Integration Server throws an exception if no input is passed to the service. To suppress the error message and return a null value for the value parameter, set the server configuration parameter watt.server.date.suppressPatternError to true. For information about setting configuration parameters, see IBM webMethods Integration Server Administrator’s Guide .",
+            "If currentPattern does not contain a time zone, the value is assumed to be in the time zone of the IBM webMethods Integration Server.",
+            "If newPattern contains a time zone, the time zone of the IBM webMethods Integration Server is used."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.date:elapsedNanoTime",
+      "folder": "DATE",
+      "description": "WmPublic. Calculates the time elapsed between the current time and the given time, in nanoseconds.",
+      "inputs": [
+        {
+          "name": "nanoTime",
+          "type": "java.lang.Long",
+          "description": "java.lang.Long Time in nanoseconds. If nanoTime is less than zero, then the service treats it as zero.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "elapsedNanoTime",
+          "type": "java.lang.Long",
+          "description": "java.lang.Long The difference between the current time in nanoseconds and nanoTime . If nanoTime is greater than the current nano time, the service returns zero.",
+          "optional": false
+        },
+        {
+          "name": "elapsedNanoTimeStr",
+          "type": "String",
+          "description": "String The difference between the current time in nanoseconds and nanoTime . The difference is expressed as a String, in this format: [years] [days] [hours] [minutes] [seconds] [millisec] [microsec] <nanosec> If nanoTime is greater than the current nano time, the service returns zero.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-date-folder#A46729__title__1"
+    },
+    {
+      "name": "pub.date:formatDate",
+      "folder": "DATE",
+      "description": "WmPublic. Formats a Date object as a string.",
+      "inputs": [
+        {
+          "name": "date",
+          "type": "java.util.Date",
+          "description": "java.util.Date Optional. Date/time that you want to convert.",
+          "optional": false
+        },
+        {
+          "name": "pattern",
+          "type": "String",
+          "description": "String Pattern string that describes the format in which you want the date returned. For pattern-string notation, see Pattern String Symbols .",
+          "optional": false
+        },
+        {
+          "name": "timezone",
+          "type": "String",
+          "description": "String Optional. Time zone in which you want the output date and time expressed. Specify a time zone code as shown in Time Zones (for example, EST for Eastern Standard Time). If you do not specify timezone, the value of the server's \"user timezone\" property is used. If this property has not been set, GMT is used.",
+          "optional": false
+        },
+        {
+          "name": "locale",
+          "type": "String",
+          "description": "String Optional. Locale in which the date is to be expressed. For example, if locale is en (for English), the pattern EEE d MMM yyyy will produce Friday 23 August 2002 , and the locale of fr (for French) will produce vendredi 23 août 2002 . If locale is not specified, Integration Server uses the value of the watt.server.session.locale.ignore server configuration parameter to determine whether the locale is obtained from the session used by the client that invoked the service or if the locale is the locale of Integration Server.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String The date/time given by date in the format specified by pattern.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-date-folder#Apub_date_formatDate__title__1"
+    },
+    {
+      "name": "pub.date:getCurrentDate",
+      "folder": "DATE",
+      "description": "WmPublic. Returns the current date as a Date object.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "date",
+          "type": "java.util.Date",
+          "description": "java.util.Date Current date.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-date-folder#A63550__title__1"
+    },
+    {
+      "name": "pub.date:getCurrentDateString",
+      "folder": "DATE",
+      "description": "WmPublic. Returns the current date as a String in a specified format.",
+      "inputs": [
+        {
+          "name": "pattern",
+          "type": "String",
+          "description": "String Pattern representing the format in which you want the date returned. For pattern-string notation, see Pattern String Symbols .",
+          "optional": false
+        },
+        {
+          "name": "timezone",
+          "type": "String",
+          "description": "String Optional. Time zone in which you want the output date and time expressed. Specify a time zone code as shown in Time Zones (for example, EST for Eastern Standard Time). If you do not specify timezone, the value of the server's \"user timezone\" property is used. If this property has not been set, GMT is used. Alternatively, you can also specify the timezone as a full name. For more information, see Time Zones. For regions where Daylight Saving Time (DST) is observed, use the full name of the timezone for accurate time representation. For example, specifying the EST timezone code yields the current time as Eastern Standard Time without applying DST. To obtain Eastern Standard Time with DST adjustment, use America/New_York.",
+          "optional": false
+        },
+        {
+          "name": "locale",
+          "type": "String",
+          "description": "String Optional. Locale in which the date is to be expressed. For example, if locale is en (for English), the pattern EEE d MMM yyyy will produce Friday 23 August 2002 , and the locale of fr (for French) will produce vendredi 23 août 2002 . If locale is not specified, Integration Server uses the value of the watt.server.session.locale.ignore server configuration parameter to determine whether the locale is obtained from the session used by the client that invoked the service or if the locale is the locale of Integration Server.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String Current date in the format specified by pattern .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-date-folder#Apub_date_getCurrentDateString__title__1"
+    },
+    {
+      "name": "pub.date:getWorkingDays",
+      "folder": "DATE",
+      "description": "WmPublic. Returns the number of working days between two dates. The number of working days returned includes the startDate, but excludes the endDate.",
+      "inputs": [
+        {
+          "name": "startDate",
+          "type": "String",
+          "description": "String Starting date and time.",
+          "optional": false
+        },
+        {
+          "name": "endDate",
+          "type": "String",
+          "description": "String Ending date and time.",
+          "optional": false
+        },
+        {
+          "name": "startDatePattern",
+          "type": "String",
+          "description": "String Format in which the startDate parameter is to be specified (for example, yyyyMMdd HH:mm:ss.SSS). For pattern-string notation, see Pattern String Symbols .",
+          "optional": false
+        },
+        {
+          "name": "endDatePattern",
+          "type": "String",
+          "description": "String Format in which the endDate parameter is to be specified (for example, yyyyMMdd HH:mm:ss.SSS). For pattern-string notation, see Pattern String Symbols .",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "workingDays",
+          "type": "String",
+          "description": "String Number of days between startDate and endDate excluding weekends and holidays.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-date-folder#A12925__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "The pub.date:getWorkingDays service requires you to configure holidays and weekend days in the holidays.cnf configuration file in Integration Server_directory \\instances\\instance_name\\packages\\WmPublic\\config directory. The pub.date:getWorkingDays service uses this configuration file to find the number of working days between two dates.",
+            "Note:",
+            "If you make any changes to the holidays.cnf, you must reload the WmPublic package or restart",
+            "Integration Server",
+            "for the changes to take effect."
+          ]
+        },
+        {
+          "parameter_settings": [
+            "Parameter Settings for holidays.cnf file",
+            "The following table gives the parameter settings for the holidays.cnf file:",
+            "Parameter: Description",
+            "holiday.format: The date format in which holidays are to be specified. The default format is MM/dd/yyyy.",
+            "holiday.<number>: Holidays in a year. No default values are set for the holiday parameter in the holidays.cnf file. For example, if July 4, 2009 and December 25, 2009 are holidays, then it can be specified as: holiday.1=07/04/2009 holiday.2=12/25/2009",
+            "weekend.<number>: Weekends days. Valid values are sunday, monday, tuesday, wednesday, thursday, friday, and saturday. No default values are set for the weekend parameter in the holidays.cnf file. If Sunday and Saturday are weekends, then it can be specified as: weekend.1 weekend.2=saturday",
+            "Note:",
+            "If invalid date or weekend is specified in the configuration file, the",
+            "pub.date:getWorkingDays",
+            "service will throw errors on execution."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.date:incrementDate",
+      "folder": "DATE",
+      "description": "WmPublic. Deprecated - Replaced by pub.datetime:increment. Increments a date by a specified amount of time.",
+      "inputs": [
+        {
+          "name": "startDate",
+          "type": "String",
+          "description": "String Starting date and time.",
+          "optional": false
+        },
+        {
+          "name": "startDatePattern",
+          "type": "String",
+          "description": "String Format in which the startDate parameter is specified (for example, yyyyMMdd HH:mm:ss.SSS). For pattern-string notation, see Pattern String Symbols .",
+          "optional": false
+        },
+        {
+          "name": "endDatePattern",
+          "type": "String",
+          "description": "String Optional. Pattern representing the format in which you want the endDate to be returned. For pattern-string notation, see Pattern String Symbols . If no endDatePattern is specified, the endDate will be returned in the format specified in the startDatePattern parameter.",
+          "optional": false
+        },
+        {
+          "name": "addYears",
+          "type": "String",
+          "description": "String Optional. Number of years to add to startDate . The value must be an integer between -2147483648 and 2147483647.",
+          "optional": false
+        },
+        {
+          "name": "addMonths",
+          "type": "String",
+          "description": "String Optional. Number of months to add to startDate . The value must be an integer between -2147483648 and 2147483647.",
+          "optional": false
+        },
+        {
+          "name": "addDays",
+          "type": "String",
+          "description": "String Optional. Number of days to add to startDate . The value must be an integer between -2147483648 and 2147483647.",
+          "optional": false
+        },
+        {
+          "name": "addHours",
+          "type": "String",
+          "description": "String Optional. Number of hours to add to startDate . The value must be an integer between -2147483648 and 2147483647.",
+          "optional": false
+        },
+        {
+          "name": "addMinutes",
+          "type": "String",
+          "description": "String Optional. Number of minutes to add to startDate . The value must be an integer between -2147483648 and 2147483647.",
+          "optional": false
+        },
+        {
+          "name": "addSeconds",
+          "type": "String",
+          "description": "String Optional. Number of seconds to add to startDate . The value must be an integer between -2147483648 and 2147483647.",
+          "optional": false
+        },
+        {
+          "name": "addMilliSeconds",
+          "type": "String",
+          "description": "String Optional. Number of milliseconds to add to startDate . The value must be an integer between -2147483648 and 2147483647.",
+          "optional": false
+        },
+        {
+          "name": "timezone",
+          "type": "String",
+          "description": "String Optional. Time zone in which you want the endDate to be expressed. Specify a time zone code as shown in Time Zones (for example, EST for Eastern Standard Time). If you do not specify timezone , the value of the server's \"user timezone\" property is used. If this property has not been set, GMT is used.",
+          "optional": false
+        },
+        {
+          "name": "locale",
+          "type": "String",
+          "description": "String Optional. Locale in which the endDate is to be expressed. For example, if locale is en (for English), the pattern EEE d MMM yyyy will produce Friday 23 August 2002 , and the locale of fr (for French) will produce vendredi 23 août 2002 . If locale is not specified, Integration Server uses the value of the watt.server.session.locale.ignore server configuration parameter to determine whether the locale is obtained from the session used by the client that invoked the service or if the locale is the locale of Integration Server.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "endDate",
+          "type": "String",
+          "description": "String The end date and time, calculated by incrementing the startDate with the specified years, months, days, hours, minutes, seconds, and/or milliseconds. The endDate will be in the endDatePattern format, if specified. If no endDatePattern is specified or if blank spaces are specified as the value, the endDate will be returned in the format specified in the startDatePattern parameter.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-date-folder#reference_096E40673E70497190B2DCF00453ED46__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "The addYears, addMonths, addDays, addHours, addMinutes, addSeconds, and addMilliSeconds input parameters can take positive or negative values. For example, If startDate is 10/10/2001, startDatePattern is MM/dd/yyyy, addYears is 1, and addMonths is -1, endDate will be 09/10/2002.",
+            "If you specify only the startDate, startDatePattern, and endDatePattern input parameters and do not specify any of the optional input parameters to increment the period, the pub.date:incrementDate service just converts the format of startDate from startDatePattern to endDatePattern and returns it as endDate.",
+            "Integration Server issues an exception if the format of the date specified in the startDate parameter does not match the format specified in the startDatePattern. Integration Server issues a similar exception if the format of the date specified in the endDate parameter does not match the endDatePatternformat."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.date:stringToDate",
+      "folder": "DATE",
+      "description": "WmPublic. Converts a String value to a Date object.",
+      "inputs": [
+        {
+          "name": "inString",
+          "type": "",
+          "description": "String Date or time in the string format that you want to convert to a Date object.",
+          "optional": false
+        },
+        {
+          "name": "pattern",
+          "type": "String",
+          "description": "String Pattern string that describes the format of inString . For pattern-string notation, see Pattern String Symbols .",
+          "optional": false
+        },
+        {
+          "name": "timezone",
+          "type": "String",
+          "description": "String Optional. Time zone in which you want the input date and time expressed. Specify a time zone code as shown in Time Zones (for example, EST for Eastern Standard Time). If you do not specify timezone, the value of the server's \"user timezone\" property is used. If this property is not set, GMT is used.",
+          "optional": false
+        },
+        {
+          "name": "locale",
+          "type": "String",
+          "description": "String Optional. Specifies the language and regional format of the input date string. For example, if the locale is en (for English), and the pattern is EEE d MMM yyyy , the input string should be Friday 23 August 2002 . If the locale is fr (for French), the input string should be vendredi 23 août 2002 . If the selected locale does not match the language of the input string, the service fails with a Failed to parse error. If locale is not specified, Integration Server uses the value of the watt.server.session.locale.ignore server configuration parameter to determine whether the locale is obtained from the session used by the client that invoked the service or if the locale is the locale of Integration Server.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "date",
+          "type": "Object",
+          "description": "Object The output date, which is of the java.util.Date wrapper type. This is dependent on the timezone specified. If nothing is specified, then the Integration Server timezone is used.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-date-folder#reference_qlc_11v_4bc__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "When you provide the input date, pattern, and timezone, the service automatically calculates the output date according to the specified timezone. For regions where Daylight Saving Time (DST) is observed, the service automatically adjusts the output date to reflect DST changes.",
+            "You must ensure that the date you provide as inString matches the specified pattern."
+          ]
+        }
+      ]
+    }
+  ]
+}

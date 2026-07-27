@@ -1,0 +1,591 @@
+{
+  "folder": "IO",
+  "total_services": 15,
+  "services": [
+    {
+      "name": "pub.io:bytesToStream",
+      "folder": "IO",
+      "description": "WmPublic. Converts a byte[ ] to java.io.ByteArrayInputStream.",
+      "inputs": [
+        {
+          "name": "bytes",
+          "type": "byte[ ]",
+          "description": "byte[ ] The byte array to convert.",
+          "optional": false
+        },
+        {
+          "name": "length",
+          "type": "String",
+          "description": "String Optional. The maximum number of bytes to read and convert. If length is not specified, the default value for this parameter is the length of the input byte array.",
+          "optional": false
+        },
+        {
+          "name": "offset",
+          "type": "String",
+          "description": "String Optional. The offset into the input byte array from which to start converting. If no value specified, the default value is zero.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stream",
+          "type": "java.io.ByteArrayInputStream",
+          "description": "java.io.ByteArrayInputStream An open InputStream created from the contents of the input bytes parameter.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#Apub_io_bytesToInputStream__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service constructs stream from the byte array using the constructor ByteArrayInputStream(byte[ ]). This constructor does not make a copy of the byte array, so any changes to bytes will be reflected in the data read from the stream."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.io:close",
+      "folder": "IO",
+      "description": "WmPublic. Closes an InputStream or a reader object and releases the resources.",
+      "inputs": [
+        {
+          "name": "inputStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream Optional. An open InputStream. Note: You can use either inputStream or reader to specify the input object. If both the input parameters are provided, then both the objects will be closed.",
+          "optional": false
+        },
+        {
+          "name": "reader",
+          "type": "java.io.Reader",
+          "description": "java.io.Reader Optional. An open reader object.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-io-folder#A53444__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If the InputStream is already closed, invoking this service has no effect. However, leaving an InputStream open may cause errors that are not recoverable until Integration Server is shut down. Use the pub.io:close service to explicitly close the input stream when a service leaves it open. For example, pub.file:getFile and pub.client.ftp:get leave the input stream open in the pipeline."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.io:createByteArray",
+      "folder": "IO",
+      "description": "WmPublic. Creates a byte array of the specified length.",
+      "inputs": [
+        {
+          "name": "length",
+          "type": "String",
+          "description": "String The length of the byte array to be created.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bytes",
+          "type": "Object",
+          "description": "Object The new byte array.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#A39724__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "The pub.io:read service reads data from an InputStream into a byte array. You can use this service to create the byte array. Invoking this service is the equivalent of the Java code new byte[length]."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.io:mark",
+      "folder": "IO",
+      "description": "WmPublic. Marks the current position in the InputStream or reader object. A subsequent call to pub.io:reset repositions this stream at the last marked position. Marking and respositioning the input stream allows subsequent service calls to re-read the same bytes.",
+      "inputs": [
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream Optional. The InputStream. Note: You can use either stream or reader to specify the input object. If both stream and reader input parameters are provided, then both the objects will be marked.",
+          "optional": false
+        },
+        {
+          "name": "reader",
+          "type": "java.io.Reader",
+          "description": "java.io.Reader Optional. The reader object.",
+          "optional": false
+        },
+        {
+          "name": "limit",
+          "type": "String",
+          "description": "String The maximum number of bytes that can be read before the mark position becomes invalid. If more than this number of bytes are read from the stream after the pub.io:mark service is invoked, the pub.io:reset service will have no effect.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream . Conditional. The InputStream. Returned only if the input parameter is stream .",
+          "optional": false
+        },
+        {
+          "name": "reader",
+          "type": "java.io.Reader",
+          "description": "java.io.Reader . Conditional. The reader object. Returned only if the input parameter is reader .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#A28258__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If the InputStream does not support the mark operation, invoking this service has no effect.",
+            "Either of the optional input parameters, stream or reader, is required."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.io:markSupported",
+      "folder": "IO",
+      "description": "WmPublic. Enables you to test whether your InputStream or reader object supports the mark and reset operations.",
+      "inputs": [
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream Optional. The InputStream. Note: You can use either stream or reader to specify the input object. If both stream and reader input parameters are provided, then the stream input parameter is ignored.",
+          "optional": false
+        },
+        {
+          "name": "reader",
+          "type": "java.io.Reader",
+          "description": "java.io.Reader Optional. The reader object.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream . Conditional. The InputStream. Returned only if the input parameter is stream .",
+          "optional": false
+        },
+        {
+          "name": "supported",
+          "type": "String",
+          "description": "String Indicates whether the stream supports the mark and reset operations. A value of: - true indicates that the InputStream supports the mark and reset operations. - false indicates that the InputStream does not support the mark and reset operations.",
+          "optional": false
+        },
+        {
+          "name": "reader",
+          "type": "java.io.Reader",
+          "description": "java.io.Reader . Conditional. The reader object. Returned only if the input parameter is reader .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#A79879__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Either of the input parameters, stream or reader, is required."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.io:read",
+      "folder": "IO",
+      "description": "WmPublic. Reads a specified number of bytes from the InputStream and stores them into a buffer.",
+      "inputs": [
+        {
+          "name": "stream",
+          "type": "Object",
+          "description": "Object The InputStream. Object from which the service is to read bytes.",
+          "optional": false
+        },
+        {
+          "name": "offset",
+          "type": "String",
+          "description": "String Optional The offset into the byte array in the buffer to which the data is written. If no value is supplied, this defaults to 0.",
+          "optional": false
+        },
+        {
+          "name": "length",
+          "type": "String",
+          "description": "String Optional. The maximum number of bytes to read from the InputStream. If no value is supplied, the default is the length of buffer . If the value supplied for length is greater than the length of buffer, an exception will be thrown.",
+          "optional": false
+        },
+        {
+          "name": "buffer",
+          "type": "Object",
+          "description": "Object The buffer into which data is written. This is a byte array, which can be created from a Flow service by invoking pub.io:createByteArray .",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stream",
+          "type": "Object",
+          "description": "Object The InputStream. If any bytes were read from the stream, the stream is repositioned after the last byte read.",
+          "optional": false
+        },
+        {
+          "name": "buffer",
+          "type": "Object",
+          "description": "Object The buffer into which data was written.",
+          "optional": false
+        },
+        {
+          "name": "bytesRead",
+          "type": "String",
+          "description": "String The number of bytes read from the InputStream and copied to buffer . If there is no more data because the end of the stream has been reached, bytesRead will be -1.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#A31265__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "The pub.io:read service does not close the input stream. To close the input stream, use the pub.io:close service."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.io:readAsString",
+      "folder": "IO",
+      "description": "WmPublic. Reads the data from a reader object and returns the contents as a string.",
+      "inputs": [
+        {
+          "name": "reader",
+          "type": "java.io.Reader",
+          "description": "java.io.Reader The reader object.",
+          "optional": false
+        },
+        {
+          "name": "length",
+          "type": "String",
+          "description": "String The maximum number of characters to read from the input reader object.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reader",
+          "type": "java.io.Reader",
+          "description": "java.io.Reader The reader object.",
+          "optional": false
+        },
+        {
+          "name": "lengthRead",
+          "type": "String",
+          "description": "String The number of characters read from the input reader object. If there is no more data because the end of the stream has been reached, lengthRead will be -1.",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String The data read from the reader object, or null if end of stream has been reached.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#A70511__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "The readAsString service does not automatically close the reader object. To close the reader, use the pub.io:close service."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.io:readerToString",
+      "folder": "IO",
+      "description": "WmPublic. Reads the data from a reader object and converts it to a string.",
+      "inputs": [
+        {
+          "name": "reader",
+          "type": "java.io.Reader",
+          "description": "java.io.Reader The reader object.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "String",
+          "description": "String Data read from the reader object.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#A90332__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "The readerToString service does not automatically close the reader object. To close the reader, use the pub.io:close service."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.io:reset",
+      "folder": "IO",
+      "description": "WmPublic. Repositions the InputStream or the reader object to the position at the time the pub.io:mark service was last invoked on the stream.",
+      "inputs": [
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream Optional. The InputStream. Note: You can use either stream or reader to specify the input object. If both stream and reader input parameters are provided, then both the objects will be reset.",
+          "optional": false
+        },
+        {
+          "name": "reader",
+          "type": "java.io.Reader",
+          "description": "java.io.Reader Optional. The reader object.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream . Conditional. The InputStream. Returned only if the input parameter is stream .",
+          "optional": false
+        },
+        {
+          "name": "reader",
+          "type": "java.io.Reader",
+          "description": "java.io.Reader . Conditional. The reader object. Returned only if the input parameter is reader .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#A99501__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If the InputStream does not support the reset operation, invoking this service has no effect.",
+            "Either of the input parameters, stream or reader, is required."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.io:skip",
+      "folder": "IO",
+      "description": "WmPublic. Skips over and discards the specified number of bytes or characters from the input stream or a reader object.",
+      "inputs": [
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream Optional. The InputStream. Note: You can use either stream or reader to specify the input object. If both stream and reader input parameters are provided, then the stream and reader object data will be skipped.",
+          "optional": false
+        },
+        {
+          "name": "reader",
+          "type": "java.io.Reader",
+          "description": "java.io.Reader Optional. The reader object.",
+          "optional": false
+        },
+        {
+          "name": "length",
+          "type": "String",
+          "description": "String The number of bytes or characters to skip.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream . Conditional. The InputStream. Returned only if the input parameter is stream .",
+          "optional": false
+        },
+        {
+          "name": "reader",
+          "type": "java.io.Reader",
+          "description": "java.io.Reader . Conditional. The reader object. Returned only if the input parameter is reader .",
+          "optional": false
+        },
+        {
+          "name": "bytesSkipped",
+          "type": "String",
+          "description": "String . Conditional. The actual number of bytes that were skipped. Returned only if the input parameter is stream .",
+          "optional": false
+        },
+        {
+          "name": "charactersSkipped",
+          "type": "String",
+          "description": "String . Conditional. The number of characters that were skipped. Returned only if the input parameter is reader .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#A89013__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "Thepub.io:skip service uses the uses the Java methodInputStream.skip, which might skip some smaller number of bytes, possibly zero (0). This happens due to conditions such as reaching the end of file before n bytes have been skipped. For more information about the InputStream.skip method, see the Java documentation on the InputStream class.",
+            "Either of the optional input parameters, stream or reader, is required.",
+            "If both stream and reader input parameters are specified and if an exception occurs during the stream object usage, then the operations are not performed on the reader object also."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.io:streamToBytes",
+      "folder": "IO",
+      "description": "WmPublic. Creates a byte[ ] from data that is read from an InputStream.",
+      "inputs": [
+        {
+          "name": "stream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream The InputStream that you want to convert.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bytes",
+          "type": "byte[ ]",
+          "description": "byte[ ] The bytes read from stream .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#Apub_io_streamToBytes__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "The pub.io:streamToBytes service reads all of the bytes in the input stream. Then the service closes the input stream and produces the byte array. The bytes variable remains in the pipeline until it is explicitly dropped."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.io:streamToReader",
+      "folder": "IO",
+      "description": "WmPublic. Converts a java.io.InputStream to a java.io.Reader object.",
+      "inputs": [
+        {
+          "name": "inputStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream The InputStream to convert to a reader object.",
+          "optional": false
+        },
+        {
+          "name": "encoding",
+          "type": "String",
+          "description": "String . Optional. Name of a registered, IANA character set (for example, ISO-8859-1). If you specify an unsupported encoding, the system throws an exception. If no value is specified or if the encoding is set to autoDetect , the default operating system encoding is used.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reader",
+          "type": "java.io.Reader",
+          "description": "java.io.Reader The reader object read from inputStream .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#A57030__title__1"
+    },
+    {
+      "name": "pub.io:streamToString",
+      "folder": "IO",
+      "description": "WmPublic. Creates a string from data that is read from an InputStream.",
+      "inputs": [
+        {
+          "name": "inputStream",
+          "type": "java.io.InputStream",
+          "description": "java.io.InputStream The InputStream to convert to a string.",
+          "optional": false
+        },
+        {
+          "name": "encoding",
+          "type": "String",
+          "description": "String . Optional. Name of a registered, IANA character set (for example, ISO-8859-1). If you specify an unsupported encoding, the system throws an exception. If no value is specified or if the encoding is set to autoDetect , the default operating system encoding is used.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "String",
+          "description": "String Data read from inputStream and converted to a string.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#A47949__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "The pub.io:streamToString service reads all of the bytes in the input stream but does not close the input stream. You must invoke pub.io:close to close the input stream."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.io:stringToReader",
+      "folder": "IO",
+      "description": "WmPublic. Converts a string object to a java.io.StringReader object.",
+      "inputs": [
+        {
+          "name": "string",
+          "type": "String",
+          "description": "String The string to convert to a StringReader object.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reader",
+          "type": "java.io.StringReader",
+          "description": "java.io.StringReader The StringReader object.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#A16343__title__1"
+    },
+    {
+      "name": "pub.io:stringToStream",
+      "folder": "IO",
+      "description": "WmPublic. Converts a string to a byte stream.",
+      "inputs": [
+        {
+          "name": "string",
+          "type": "String",
+          "description": "String The string object to be converted.",
+          "optional": false
+        },
+        {
+          "name": "encoding",
+          "type": "String",
+          "description": "String . Optional. Name of a registered, IANA character set (for example, ISO-8859-1). If you specify an unsupported encoding, the system throws an exception. If no value is specified or if the encoding is set to autoDetect , the default operating system encoding is used.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inputStream",
+          "type": "java.io.ByteArrayInputStream",
+          "description": "java.io.ByteArrayInputStream An open InputStream created from the contents of string .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-io-folder#A77117__title__1"
+    }
+  ]
+}

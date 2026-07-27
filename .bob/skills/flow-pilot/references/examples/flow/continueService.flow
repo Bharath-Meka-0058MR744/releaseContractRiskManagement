@@ -1,0 +1,55 @@
+service continueService (
+    input {
+        String count;
+    }
+    output {
+        String result;
+    }
+) {
+    MAP {
+        mapTarget {
+            String count;
+            String temp;
+        }
+        set temp = "0";
+        copy count -> count;
+    };
+    WHILE(temp<=count) {
+        comment: "continue example (skip number 3)"
+        INVOKE pub.math:addInts {
+            input {
+                mapSource {
+                    String count;
+                    String temp;
+                }
+                mapTarget[addIntsInput] {
+                    String num1;
+                    String num2;
+                }
+                copy temp -> num1;
+                set num2 = "1";
+            }
+            output {
+                mapSource[addIntsOutput] {
+                    String value;
+                }
+                copy value -> temp;
+            }
+        }
+        IF(temp==3) {
+            CONTINUE
+        }
+        MAP {
+            mapSource {
+                String count;
+                String temp;
+            }
+            mapTarget {
+                String count;
+                String temp;
+                String result;
+            }
+            copy temp -> result;
+        }
+    }
+}

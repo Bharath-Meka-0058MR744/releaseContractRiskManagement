@@ -1,0 +1,195 @@
+{
+  "folder": "HASHTABLE",
+  "total_services": 7,
+  "services": [
+    {
+      "name": "pub.hashtable:containsKey",
+      "folder": "HASHTABLE",
+      "description": "WmPublic. Checks for the existence of a hashtable element.",
+      "inputs": [
+        {
+          "name": "hashtable",
+          "type": "java.util.Hashtable",
+          "description": "java.util.Hashtable Hashtable in which to check for the existence of a hashtable element.",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "description": "String Hashtable element to be checked for.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "containsKey",
+          "type": "String",
+          "description": "String Indicates whether the specified hashtable element exists. A value of: - true indicates that the element exists. - false indicates that the element does not exist.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-hashtable-folder#A33527__title__1"
+    },
+    {
+      "name": "pub.hashtable:createHashtable",
+      "folder": "HASHTABLE",
+      "description": "WmPublic. Creates a hashtable object.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "hashtable",
+          "type": "java.util.Hashtable",
+          "description": "java.util.Hashtable The new hashtable object.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-hashtable-folder#A49046__title__1"
+    },
+    {
+      "name": "pub.hashtable:get",
+      "folder": "HASHTABLE",
+      "description": "WmPublic. Gets the value for a specified key in the hashtable.",
+      "inputs": [
+        {
+          "name": "hashtable",
+          "type": "java.util.Hashtable",
+          "description": "java.util.Hashtable Hashtable from which to retrieve the specified value.",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "description": "String Key of the hashtable element whose value is to be retrieved.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "Object",
+          "description": "Object Value of the input hashtable element.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-hashtable-folder#A26859__title__1"
+    },
+    {
+      "name": "pub.hashtable:listKeys",
+      "folder": "HASHTABLE",
+      "description": "WmPublic. Lists all the keys stored in the hashtable.",
+      "inputs": [
+        {
+          "name": "hashtable",
+          "type": "java.util.Hashtable",
+          "description": "java.util.Hashtable Hashtable from which the keys are to be listed.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "keys",
+          "type": "String[]",
+          "description": "String[] List of keys stored in the input hashtable.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-hashtable-folder#A25776__title__1"
+    },
+    {
+      "name": "pub.hashtable:put",
+      "folder": "HASHTABLE",
+      "description": "WmPublic. Adds a key/value pair in the hashtable.",
+      "inputs": [
+        {
+          "name": "hashtable",
+          "type": "java.util.Hashtable",
+          "description": "java.util.Hashtable Hashtable to which the key/value pair is to be added.",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "description": "String Key of the element to be added to the hashtable.",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Object",
+          "description": "Object Value of the element to be inserted into the hashtable.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hashtable",
+          "type": "java.util.Hashtable",
+          "description": "java.util.Hashtable Hashtable object after the insertion of the key/value pair.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-hashtable-folder#A48523__title__1"
+    },
+    {
+      "name": "pub.hashtable:remove",
+      "folder": "HASHTABLE",
+      "description": "WmPublic. Removes a key/value pair from the hashtable.",
+      "inputs": [
+        {
+          "name": "hashtable",
+          "type": "java.util.Hashtable",
+          "description": "java.util.Hashtable Hashtable from which to remove the key/value pair.",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "description": "String Key of the hashtable element to be removed.",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Object",
+          "description": "Object Value of the hashtable element to be removed.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hashtable",
+          "type": "java.util.Hashtable",
+          "description": "java.util.Hashtable Hashtable object after the key/value pair is removed.",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Object",
+          "description": "Object Value of the hashtable element that was removed. Returns null if the input key is not found in the hashtable.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-hashtable-folder#A90453__title__1"
+    },
+    {
+      "name": "pub.hashtable:size",
+      "folder": "HASHTABLE",
+      "description": "WmPublic. Gets the number of elements in the hashtable.",
+      "inputs": [
+        {
+          "name": "hashtable",
+          "type": "java.util.Hashtable",
+          "description": "java.util.Hashtable Hashtable from which the number of elements stored in it is to be retrieved.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "size",
+          "type": "String",
+          "description": "String Number of elements in the hashtable.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-hashtable-folder#A25448__title__1"
+    }
+  ]
+}

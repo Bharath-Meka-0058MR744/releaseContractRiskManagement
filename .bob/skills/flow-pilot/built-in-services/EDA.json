@@ -1,0 +1,69 @@
+{
+  "folder": "EDA",
+  "total_services": 1,
+  "services": [
+    {
+      "name": "pub.eda:send",
+      "folder": "EDA",
+      "description": "WmPublic. Sends events to a streaming provider using an event specification. Replaces the deprecated pub.streaming:send service.",
+      "inputs": [
+        {
+          "name": "connectionAliasName",
+          "type": "String",
+          "description": "String . Optional. Name of the streaming connection alias to use to send events. Specify the fully qualified name in the format namespace:name (for example, prod.streaming:kafka-main). The streaming connection alias identifies the streaming provider to which the service sends events. The specified connectionAliasName must be used by the specified eventSpecificationName . If the event specification defines a connection alias, the specified connectionAliasName must match it. If the event specification does not define a connection alias, the connectionAliasName provided here will be used. At least one source (event specification or input parameter) must provide the connection alias.",
+          "optional": false
+        },
+        {
+          "name": "eventSpecificationName",
+          "type": "String",
+          "description": "String . Name of the event specification that defines the structure of the event, and indicates how to encode and decode event data. Specify the fully qualified name in the format namespace:name (for example, prod.events:order-created). The event specification may optionally define a connection alias and destination. For information about creating event specifications, see Event Specifications .",
+          "optional": false
+        },
+        {
+          "name": "destinationName",
+          "type": "String",
+          "description": "String . Optional. The name of the destination to which events are sent. If specified, this value overrides any destination defined in the event specification. If not specified and the event specification does not define a destination, the service fails.",
+          "optional": false
+        },
+        {
+          "name": "destinationType",
+          "type": "String",
+          "description": "String . Optional. The type of destination: \"TOPIC\" or \"QUEUE\". Required if destinationName is specified and the event specification does not define a destination type. If not specified, defaults to \"TOPIC\" for backward compatibility.",
+          "optional": false
+        },
+        {
+          "name": "events",
+          "type": "Document List",
+          "description": "Document List Document (IData object) A document list of the events to send to the streaming provider.",
+          "optional": false
+        },
+        {
+          "name": "header",
+          "type": "Document",
+          "description": "Document Optional. Metadata about the event.",
+          "optional": false
+        },
+        {
+          "name": "timestamp",
+          "type": "String",
+          "description": "String Optional. Timestamp to assign to the event. If timestamp value is not specified, at execution time, the streaming provider populates timestamp with the current clock time.",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "Object",
+          "description": "Object Optional. The event key. The provided key must match the key data type set in the event specification.",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Object",
+          "description": "Object Optional. The event value. The provided value must match the value data type set in the event specification.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-eda-folder#pub-eda-send__title__1"
+    }
+  ]
+}

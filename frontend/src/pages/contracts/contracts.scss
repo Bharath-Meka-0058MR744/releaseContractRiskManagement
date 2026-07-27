@@ -1,0 +1,107 @@
+/**
+ * Copyright IBM Corp. 2025, 2026
+ *
+ * This source code is licensed under the Apache-2.0 license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/type' as *;
+
+// ---------------------------------------------------------------------------
+// Page header
+// ---------------------------------------------------------------------------
+.cs--contracts__page-header {
+  margin-block-end: $spacing-06;
+}
+
+// ---------------------------------------------------------------------------
+// Upload section grid
+// ---------------------------------------------------------------------------
+.cs--contracts__upload-grid {
+  margin-block-end: $spacing-07;
+}
+
+.cs--contracts__section-heading {
+  @include type-style('heading-03');
+
+  margin-block-end: $spacing-03;
+}
+
+.cs--contracts__section-body {
+  @include type-style('body-short-01');
+
+  color: $text-secondary;
+  margin-block-end: $spacing-05;
+}
+
+// ---------------------------------------------------------------------------
+// Upload UI
+// ---------------------------------------------------------------------------
+.cs--upload-ui {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-04;
+}
+
+.cs--upload-ui__input-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-04;
+}
+
+.cs--upload-ui__file-input {
+  // Carbon-like file input styling — uses body-short-01 type, matches button height
+  @include type-style('body-short-01');
+
+  color: $text-primary;
+  inline-size: auto;
+  max-inline-size: 24rem;
+
+  &:focus-visible {
+    outline: 2px solid $focus;
+    outline-offset: 2px;
+  }
+}
+
+.cs--upload-ui__feedback {
+  min-block-size: 2rem;
+}
+
+.cs--upload-ui__loading {
+  // Reset InlineLoading margins so it sits flush in the feedback area
+  margin: 0;
+}
+
+.cs--upload-ui__error {
+  // InlineNotification by default has external margin — override for inline placement
+  margin: 0;
+  max-inline-size: 40rem;
+}
+
+.cs--upload-ui__filename {
+  @include type-style('body-short-01');
+
+  color: $text-secondary;
+  margin: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Table grid
+// ---------------------------------------------------------------------------
+.cs--contracts__table-grid {
+  margin-block-end: $spacing-07;
+}
+
+// ---------------------------------------------------------------------------
+// Empty state
+// ---------------------------------------------------------------------------
+.cs--contracts__empty-state {
+  @include type-style('body-short-01');
+
+  color: $text-secondary;
+  padding-block: $spacing-05;
+  text-align: center;
+}

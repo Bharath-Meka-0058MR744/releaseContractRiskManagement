@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<webMethodsTestSuite description="getUsersAdapter TestSuite" name="getUsersAdapterTestSuite">
+    <webMethodsTestCase description="Query active users from database" name="active_users">
+        <service folder="adapters" name="getUsersAdapter">
+            <input>
+                <file filename="active_users-input.xml"/>
+            </input>
+            <expected>
+                <file filename="active_users-result.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+</webMethodsTestSuite>
+
+<!-- Made with Bob -->

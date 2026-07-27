@@ -1,0 +1,21 @@
+{
+  "name": "webmethods-mcp-server",
+  "version": "2.4.0",
+  "description": "MCP server for webMethods FSL - provides AI-powered deployment capabilities",
+  "main": "lib/mcp-fsl-server.js",
+  "scripts": {
+    "start": "node lib/mcp-fsl-server.js"
+  },
+  "keywords": [
+    "webmethods",
+    "mcp",
+    "fsl",
+    "deployment",
+    "integration-server"
+  ],
+  "author": "webMethods Developer Edition",
+  "license": "TBD",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  }
+}

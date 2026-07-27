@@ -1,0 +1,40 @@
+{
+  "folder": "GLOBALVARIABLES",
+  "total_services": 1,
+  "services": [
+    {
+      "name": "pub.globalVariable:getGlobalVariable",
+      "folder": "GLOBALVARIABLES",
+      "description": "WmPublic. Returns a global variable value.",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "String",
+          "description": "String . Name of a global variable. For more information about global variables, see IBM webMethods Integration Server Administrator’s Guide .",
+          "optional": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "String",
+          "description": "String. Optional. The default value that Integration Server must return in the absence of a global variable.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "String",
+          "description": "String . Returns the global variable value.",
+          "optional": false
+        },
+        {
+          "name": "isSecure",
+          "type": "String",
+          "description": "String. Indicates whether the global variable is a password or not.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-global-variables-folder#reference_mvw_j1j_3yb__title__1"
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "folder": "STORAGE",
+  "total_services": 18,
+  "services": [
+    {
+      "name": "Entry Locking",
+      "folder": "STORAGE",
+      "description": "To maintain data integrity, the short-term store uses locking to ensure that multiple threads do not modify the same entry at the same time. For insertions and removals, the short-term store sets and releases the lock. For updates, the client must set and release the lock. Using locking improperly, that is, creating a lock but not releasing it, can cause deadlocks in the short-term store. The following guidelines can help you avoid short-term store deadlock: Following these guidelines might not be sufficient in some situations. For example, an Integration Server or hardware crash might result in a prematurely terminated flow service, thereby leaving an outstanding lock on the pub.storage service. Or, a client flow service might hang while requesting a lock. In these situations, having limits on how long a lock can exist (duration) or how long a lock request will wait (wait time) can prevent an application deadlock while using pub.storage services. For more information about lock duration and wait time, see Wait Time and Duration.",
+      "inputs": [],
+      "outputs": [],
+      "source_url": "guide-storage-folder#id748a56bb-3bdc-46ef-b8f7-2fee996334bc__title__1"
+    },
+    {
+      "name": "Data Store Locking",
+      "folder": "STORAGE",
+      "description": "When a pub.storage service locks an entry, the service also implicitly locks the data store in which the entry resides. This behavior prevents another thread from deleting the entire data store and the entries it contains while your thread is working with the entry. When the locked entry is unlocked, the implicit lock on the data store is also released. Be careful when explicitly unlocking data stores. Consider the following example: When User_A explicitly unlocked the data store in step 2, User_B was able to delete the entry the User_A was working with.",
+      "inputs": [],
+      "outputs": [],
+      "source_url": "guide-storage-folder#id55f50f33-26a7-44ad-ae57-75d0bd6880df__title__1"
+    },
+    {
+      "name": "Automatic Promotion to Exclusive Lock",
+      "folder": "STORAGE",
+      "description": "If a pub.storage service tries to acquire an exclusive lock on an object, but finds a shared lock from the same thread already in place on the object, the service will try to promote the lock to an exclusive lock. If a pub.storage service that requires an exclusive lock encounters a shared or exclusive lock held by another thread, it will wait until the object becomes available. If the object remains locked for the period specified by the waitlength parameter passed by the service, or the value configured on the watt.server.storage.lock.maxWait property, the service will fail.",
+      "inputs": [],
+      "outputs": [],
+      "source_url": "guide-storage-folder#id7eddcb49-ff93-4fff-9558-187439c9b3af__title__1"
+    },
+    {
+      "name": "Wait Time and Duration",
+      "folder": "STORAGE",
+      "description": "You can control how long Integration Server will wait to obtain a lock and how long it will hold a lock by using the following server properties:",
+      "inputs": [],
+      "outputs": [],
+      "source_url": "guide-storage-folder#id2c15917c-7d43-4597-8bfe-28b2cfddb109__title__1"
+    },
+    {
+      "name": "pub.storage:add",
+      "folder": "STORAGE",
+      "description": "WmPublic. Inserts a new entry into a data store. If the key already exists in the data store, the pub.storage:add service does nothing.",
+      "inputs": [
+        {
+          "name": "storeName",
+          "type": "String",
+          "description": "String Name of the data store in which to insert the entry.",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "description": "String Key under which the entry is to be inserted.",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Document",
+          "description": "Document Value (IData object) to be inserted.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "String",
+          "description": "String Flag indicating whether the entry was successfully added. A value of: - true indicates that the new entry was inserted successfully. - false indicates that the entry was not inserted (usually because an entry for key already exists).",
+          "optional": false
+        },
+        {
+          "name": "error",
+          "type": "",
+          "description": "String Error message generated while inserting the new entry into the data store.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-storage-folder#Apub_storage_add__title__1"
+    },
+    {
+      "name": "pub.storage:closeStore",
+      "folder": "STORAGE",
+      "description": "WmPublic. Obsolete – Closes a data store and unregisters the data store with the server. If the data store is not registered with the server, an exception will be thrown. A data store cannot be accessed after it has been unregistered. If you want to access the data in the data store, you need to register the data store again using pub.storage:registerStore.",
+      "inputs": [
+        {
+          "name": "storeName",
+          "type": "String",
+          "description": "String Name of the data store to close and unregister.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-storage-folder#Apub_storage_closeStore__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service is obsolete. When the repository was removed for Integration Server version 7.1.2, this service became a NOP (no operation)."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.storage:deleteStore",
+      "folder": "STORAGE",
+      "description": "WmPublic. Deletes a data store and all its contents. Any data in the data store is deleted. If the data store does not exist, the service takes no action.",
+      "inputs": [
+        {
+          "name": "storeName",
+          "type": "String",
+          "description": "String Name of the data store to delete.",
+          "optional": false
+        },
+        {
+          "name": "waitLength",
+          "type": "String",
+          "description": "String Optional. Length of time, in milliseconds, that you want to wait for this data store to become available for deletion if it is already locked by another thread. The default is the default Maximum Lock Wait value, which is specified on the watt.server.storage.lock.maxWait property. You can update this property by using the Settings > Extended page on the Integration Server Administrator .",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "count",
+          "type": "String",
+          "description": "String Number of data store entries that were deleted. If the store does not exist, this value is 0.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-storage-folder#Apub_storage_deleteStore__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "This service obtains an exclusive lock on the data store, but no locks on the individual entries in the data store.",
+            "If this service finds a shared lock from the same thread on the data store, the service will automatically promote the lock to an exclusive lock.",
+            "The exclusive lock prevents other threads from acquiring locks on the data store or entries within the data store during the delete operation."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.storage:get",
+      "folder": "STORAGE",
+      "description": "WmPublic. Retrieves a value from a data store and locks the entry and the data store on behalf of the thread that invoked the service.",
+      "inputs": [
+        {
+          "name": "storeName",
+          "type": "String",
+          "description": "String Name of the data store from which you want to retrieve the entry.",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "description": "String Key of the entry whose value you want to retrieve.",
+          "optional": false
+        },
+        {
+          "name": "waitLength",
+          "type": "String",
+          "description": "String Optional. Length of time, in milliseconds, that you want to wait for this entry to become available if it is already locked by another thread. The default is the default Maximum Lock Wait value, which is specified on the watt.server.storage.lock.maxWait property. You can update this property by using the Settings > Extended page on the Integration Server Administrator .",
+          "optional": false
+        },
+        {
+          "name": "lockMode",
+          "type": "String",
+          "description": "String Optional. Type of lock you want to place on the entry. Set to: - Exclusive to prevent other threads from reading or updating the entry while you are using it. The service also obtains a shared lock on the data store. An exclusive lock on an entry allows you to modify the entry. - Read is obsolete. If this value is specified, the service obtains a shared lock. - Share to prevent other threads from obtaining an exclusive lock on the entry. The service also obtains a shared lock on the data store. A shared lock on an entry allows you to read, but not modify, the entry. This is the default.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "Document",
+          "description": "Document Retrieved entry (IData object). If the requested entry does not exist, the value of this parameter is null.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-storage-folder#Apub_storage_get__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If you request an exclusive lock and the service finds a shared lock from the same thread on the entry, the service will automatically promote the shared lock on the entry to an exclusive lock.",
+            "When this service locks an entry, it also acquires a shared lock on the associated data store to prevent another thread from deleting the data store, and the entries it contains, while your thread has the entry locked.",
+            "When storing and retrieving the flow state in the short-term store for checkpoint restart purposes, be sure the value of key is unique to the transaction."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.storage:keys",
+      "folder": "STORAGE",
+      "description": "WmPublic. Obtains a list of all the keys in a data store.",
+      "inputs": [
+        {
+          "name": "storeName",
+          "type": "String",
+          "description": "String Name of the data store from which you want to obtain a list of keys.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "keys",
+          "type": "String List",
+          "description": "String List Keys for the data store specified in storeName .",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-storage-folder#Apub_storage_keys__title__1"
+    },
+    {
+      "name": "pub.storage:listLocks",
+      "folder": "STORAGE",
+      "description": "WmPublic. Lists all pub.storage locks held by the supplied lock holder or target. If no input is supplied, the service returns a list of all pub.storage locks.",
+      "inputs": [
+        {
+          "name": "holder",
+          "type": "String",
+          "description": "String Optional. Identifies the holder whose pub.storage locks are to be listed. The format is \"_DataStore_< sessionId : threadId >\", where: - sessionId is a unique, internally generated identifier for the client's session in Integration Server. - threadId is a unique, internally generated identifier for the client’s thread in Integration Server.",
+          "optional": false
+        },
+        {
+          "name": "target",
+          "type": "String",
+          "description": "String Optional. Identifies the target whose pub.storage locks are to be listed.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "locks",
+          "type": "Document List",
+          "description": "Document List The list of pub.storage locks. This output variable can be null.",
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "String",
+          "description": "The internal ID of the lock",
+          "optional": false
+        },
+        {
+          "name": "target",
+          "type": "String",
+          "description": "Item that is locked, specified as a data store name or the key for an entry",
+          "optional": false
+        },
+        {
+          "name": "holder",
+          "type": "String",
+          "description": "Holder of the lock. This value is generated internally by the pub.storage services.",
+          "optional": false
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "description": "“EXCLUSIVE” or \"SHARE\"",
+          "optional": false
+        },
+        {
+          "name": "count",
+          "type": "String",
+          "description": "Number of lock holders sharing this lock",
+          "optional": false
+        },
+        {
+          "name": "time",
+          "type": "String",
+          "description": "The time the lock was created.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-storage-folder#Apub_storage_listLocks__title__1"
+    },
+    {
+      "name": "pub.storage:lock",
+      "folder": "STORAGE",
+      "description": "WmPublic. Locks an entry and/or data store on behalf of the thread invoking this service.",
+      "inputs": [
+        {
+          "name": "storeName",
+          "type": "String",
+          "description": "String Name of the data store containing the entry.",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "description": "String Optional. Key of the entry that you want to lock. If key is not supplied and you request: - A shared lock, the service obtains a shared lock on the data store, allowing other threads to read and modify entries, but not to delete them. - An exclusive lock, the service obtains an exclusive lock on the data store, preventing other threads from locking the data store and the entries, thereby preventing those threads from reading, modifying, or deleting the entries or the data store. If both storeName and key are specified and you request: - A shared lock, the service obtains a shared lock on the data store and the entry. - An exclusive lock, the service obtains a shared lock on the data store and an exclusive lock on the entry.",
+          "optional": false
+        },
+        {
+          "name": "waitLength",
+          "type": "String",
+          "description": "String Optional. Length of time, in milliseconds, that you want to wait for this entry to become available if it is already locked by another thread. The default is the default Maximum Lock Wait value, which is specified on the watt.server.storage.lock.maxWait property. You can update this property by using the Settings > Extended page on the Integration Server Administrator .",
+          "optional": false
+        },
+        {
+          "name": "lockMode",
+          "type": "String",
+          "description": "String Optional. Type of lock you want to place on the entry or data store. Set to: - Exclusive to prevent other threads from obtaining a lock on the data store or entry. An exclusive lock on an entry allows you to modify the entry, and prevents other threads from reading or modifying the entry. An exclusive lock on a data store also locks the entries in the data store. In addition, an exclusive lock on a data store allows you to delete the data store. - Read is obsolete. If this value is specified, the service obtains a shared lock. - Share to prevent other threads from obtaining an exclusive lock on an entry or a data store. A shared lock on an entry allows you to read, but not modify, the entry. A shared lock on a data store prevents another thread from deleting the data store. This is the default.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-storage-folder#Apub_storage_lock__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "If you have not specified a key, and your flow service does not invoke pub.storage:put or pub.storage:unlock, or your service throws an exception before invoking pub.storage:put or pub.storage:unlock, the entire data store remains locked until the amount of time specified on the watt.server.storage.lock.maxDuration parameter has passed.",
+            "If the key does not exist in the data store at the time your flow service executes, the pub.storage:lock service is a NOP (no operation). Set the watt.server.storage.addKeyToStoreIfNotPresent parameter to true if you want the pub.storage:lock service to add the specified key to the data store if the key does not exist at the time the service executes. When the watt.server.storage.addKeyToStoreIfNotPresent parameter is set to true, the pub.storage:lock service creates the specified key, assigns it a NULL value, and then locks the entry in the data store.",
+            "If you request an exclusive lock on an entry, the service obtains an exclusive lock on the entry and a shared lock on the data store. If this service finds a shared lock from the same thread on the entry, the service will automatically promote the shared lock on the entry to an exclusive lock.",
+            "If you request a shared lock on an entry, the service obtains a shared lock on the entry and a shared lock on the data store.",
+            "If you request a shared lock on an entry or a data store and this service finds an exclusive lock from the same thread, the existing exclusive lock will be reused. The exclusive lock will not be demoted to a shared lock.",
+            "If you request an exclusive lock on a data store, and this service finds a shared lock from the same thread on the data store, the service will automatically promote the shared lock on the data store to an exclusive lock."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.storage:put",
+      "folder": "STORAGE",
+      "description": "WmPublic. Inserts or updates an entry in a data store. If the key does not exist in the data store, the entry is inserted. If the requested entry is not currently locked by the thread that invoked this service, the pub.storage:put service will automatically attempt to lock the entry for the duration of the put operation. The service obtains an exclusive lock on the entry and a shared lock on the data store. If the service finds a shared lock from the same thread on the entry, the service will automatically promote the shared lock to an exclusive lock. This service releases the lock when the put operation has completed.",
+      "inputs": [
+        {
+          "name": "storeName",
+          "type": "String",
+          "description": "String Name of the data store into which you want to insert or update the entry.",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "Document",
+          "description": "Document Value (IData object) to be inserted or updated.",
+          "optional": false
+        },
+        {
+          "name": "waitLength",
+          "type": "String",
+          "description": "String Optional. Length of time, in milliseconds, that you want to wait for this entry to become available if it is already locked by another thread. If the wait length expires before a lock is obtained, the service fails and throws an exception. The default is the default Maximum Lock Wait value, which is specified on the watt.server.storage.lock.maxWait property. You can update this property by using the Settings > Extended page on the Integration Server Administrator . This parameter is used only when your service did not explicitly lock the entry beforehand.",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "description": "String Key where you want to insert or update the entry.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "error",
+          "type": "",
+          "description": "String Error message generated while inserting the new entry into the data store.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-storage-folder#Apub_storage_put__title__1",
+      "additional_information": [
+        {
+          "usage_notes": [
+            "Usage Notes",
+            "When storing and retrieving the flow state in the short-term store for checkpoint restart purposes, be sure the value of key is unique to the transaction."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pub.storage:registerStore",
+      "folder": "STORAGE",
+      "description": "WmPublic. Obsolete – Opens or creates a data store and registers the store with the server. A data store must be registered before it can be accessed. If the store is already registered with the server, this service does nothing.",
+      "inputs": [
+        {
+          "name": "storeName",
+          "type": "String",
+          "description": "String Name of the data store to register.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-storage-folder#Apub_storage_registerStore__title__1"
+    },
+    {
+      "name": "pub.storage:releaseLocks",
+      "folder": "STORAGE",
+      "description": "WmPublic. Releases all pub.storage locks held by the identified lock holders and ids. If both holders and ids are specified, the service ignores the holders and uses IDs. This service is intended primarily for administrators. It is most useful when used in combination with pub.storage:listLocks. You can map the locks/holder string list from that service to the holders input variable in this service or the locks/id string list to the ids input variables. If neither ids nor holders are supplied, no locks are released.",
+      "inputs": [
+        {
+          "name": "holders",
+          "type": "String List",
+          "description": "String List Optional. Holders whose pub.storage locks are to be released.",
+          "optional": false
+        },
+        {
+          "name": "ids",
+          "type": "String",
+          "description": "String Optional. Ids whose pub.storage locks are to be released.",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "count",
+          "type": "String List",
+          "description": "String List Number of locks that were released.",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-storage-folder#Apub_storage_releaseLocks__title__1"
+    },
+    {
+      "name": "pub.storage:remove",
+      "folder": "STORAGE",
+      "description": "WmPublic. Removes an entry from a data store. This service obtains an exclusive lock on the entry and a shared lock on the data store.",
+      "inputs": [
+        {
+          "name": "storeName",
+          "type": "String",
+          "description": "String Name of the data store from which to remove an entry.",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "description": "String Key of the entry that you want to remove.",
+          "optional": false
+        },
+        {
+          "name": "waitLength",
+          "type": "String",
+          "description": "String Optional. Length of time, in milliseconds, that you want to wait for this entry to become available for deletion if it is already locked by another thread. The default is the default Maximum Lock Wait value, which is specified on the watt.server.storage.lock.maxWait property. You can update this property by using the Settings > Extended page on the Integration Server Administrator .",
+          "optional": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "String",
+          "description": "String Flag indicating whether the entry was successfully removed. A value of: - true indicates that the entry was removed successfully. - false indicates that the entry was not removed (usually because an entry for key does not exist).",
+          "optional": false
+        }
+      ],
+      "source_url": "guide-storage-folder#Apub_storage_remove__title__1"
+    },
+    {
+      "name": "pub.storage:shutdown",
+      "folder": "STORAGE",
+      "description": "WmPublic. Releases internal resources used by the pub.storage services. This service is run automatically when the WmPublic package is unloaded and should not be explicitly invoked by a client.",
+      "inputs": [],
+      "outputs": [],
+      "source_url": "guide-storage-folder#Apub_storage_shutdown__title__1"
+    },
+    {
+      "name": "pub.storage:startup",
+      "folder": "STORAGE",
+      "description": "WmPublic. Performs initialization of internal facilities used by the pub.storage services. This service is run automatically when the WmPublic package is loaded and should not be explicitly invoked by a client.",
+      "inputs": [],
+      "outputs": [],
+      "source_url": "guide-storage-folder#Apub_storage_startup__title__1"
+    },
+    {
+      "name": "pub.storage:unlock",
+      "folder": "STORAGE",
+      "description": "WmPublic. Unlocks an entry or a data store. When a flow service retrieves an entry using the pub.storage:get service, the entry is locked to prevent modification by other users before the flow completes. The entry remains locked until the lock owner invokes a pub.storage:put service. To unlock a service without using the pub.storage:put service, use the pub.storage:unlock service. In addition, if a flow service uses the pub.storage:lock service to lock an entry or data store, you must use the pub.storage:unlock or pub.storage:put service to release the lock.",
+      "inputs": [
+        {
+          "name": "storeName",
+          "type": "String",
+          "description": "String Name of the data store in which to unlock an entry.",
+          "optional": false
+        },
+        {
+          "name": "key",
+          "type": "String",
+          "description": "String Optional. Key of the entry that you want to unlock. If key is not supplied, the lock will be removed from the data store specified in storeName , but any locks on entries in the data store will remain.",
+          "optional": false
+        }
+      ],
+      "outputs": [],
+      "source_url": "guide-storage-folder#Apub_storage_unlock__title__1"
+    }
+  ]
+}
